@@ -104,22 +104,31 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 </strong>
                 Die Bezeichnungen <strong>Hexacore Solutions</strong> und <strong>Semestra</strong> sind derzeit noch
                 <strong> nicht markenrechtlich angemeldet</strong>. Es besteht aktuell <strong>noch keine eingetragene Gesellschaft (keine GbR, UG oder GmbH)</strong>.
-                Diese Website präsentiert u. a. den Prototypen- und Wettbewerbsbeitrag <strong>Semestra</strong> für
-                <em> opf.rocks 2026</em> (Fokus: OTH Amberg-Weiden). Vor einer kommerziellen oder öffentlichen Nutzung
-                sind die Platzhalter-Adressdaten unten durch die vollständigen eigenen Angaben nach § 5 DDG zu ersetzen.
+                Diese Website präsentiert die zukünftige Medienagentur (Creative Direction &amp; digitale Systeme) im Aufbau sowie
+                den Prototypen- und Wettbewerbsbeitrag <strong>Semestra</strong> für
+                <em> opf.rocks 2026</em> (Fokus: OTH Amberg-Weiden).
               </div>
 
               <div className="space-y-3 border-l-2 border-white/20 pl-4">
                 <p className="font-semibold text-white">Bruno Fischer — Projekt Hexacore Solutions / Semestra (in Vorbereitung, keine Gesellschaft)</p>
                 <p className="text-white/70">
-                  <em>[Straße &amp; Hausnummer vor Veröffentlichung eintragen]</em><br />
-                  <em>[PLZ Ort, Deutschland]</em>
+                  Tulpenweg 4a<br />
+                  92718 Schirmitz<br />
+                  Deutschland
                 </p>
               </div>
 
               <div className="space-y-2">
                 <h3 className="font-mono text-xs uppercase tracking-wider text-white/50">Kontakt</h3>
                 <p>
+                  Telefon:{' '}
+                  <a
+                    href="tel:+4915202320833"
+                    className="text-white underline hover:opacity-80"
+                  >
+                    015202320833
+                  </a>
+                  <br />
                   E-Mail:{' '}
                   <a
                     href="mailto:contact@hexacore-solutions.de"
@@ -127,8 +136,6 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                   >
                     contact@hexacore-solutions.de
                   </a>
-                  <br />
-                  <em>[Optional: Telefonnummer vor Veröffentlichung ergänzen]</em>
                 </p>
               </div>
 
@@ -138,7 +145,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 </h3>
                 <p>
                   Bruno Fischer<br />
-                  <em>[Ladungsfähige Anschrift vor Veröffentlichung eintragen]</em>
+                  Tulpenweg 4a<br />
+                  92718 Schirmitz, Deutschland
                 </p>
               </div>
 
@@ -190,8 +198,16 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 <h3 className="text-base font-semibold text-white">2. Verantwortliche Stelle</h3>
                 <div className="border-l-2 border-white/20 pl-4 text-white/70">
                   Bruno Fischer (Projekt Hexacore Solutions / Semestra — derzeit keine Gesellschaft / GbR)<br />
-                  <em>[Ladungsfähige Anschrift vor Veröffentlichung eintragen]</em><br />
-                  E-Mail: contact@hexacore-solutions.de
+                  Tulpenweg 4a, 92718 Schirmitz, Deutschland<br />
+                  Telefon:{' '}
+                  <a href="tel:+4915202320833" className="text-white underline hover:opacity-80">
+                    015202320833
+                  </a>
+                  <br />
+                  E-Mail:{' '}
+                  <a href="mailto:contact@hexacore-solutions.de" className="text-white underline hover:opacity-80">
+                    contact@hexacore-solutions.de
+                  </a>
                 </div>
               </div>
 
@@ -279,9 +295,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <div className="space-y-3">
                 <h3 className="text-base font-semibold text-white">§ 1 Geltungsbereich &amp; Vertragsgegenstand</h3>
                 <p>
-                  Diese Geschäftsbedingungen gelten für alle Verträge zwischen Hexacore Solutions (nachfolgend
-                  „Agentur“) und Auftraggebern über die Konzeption, Gestaltung und technische Entwicklung von
-                  Websites, Web-Applikationen und individuellen Softwarelösungen.
+                  Diese Geschäftsbedingungen bilden den Entwurfsrahmen für zukünftige Projektverträge unter dem
+                  Projektnamen Hexacore Solutions (Bruno Fischer, derzeit noch keine eingetragene Gesellschaft /
+                  GbR, UG oder GmbH) und Auftraggebern über Konzeption, Creative Direction, Gestaltung und
+                  technische Entwicklung von Websites, Web-Applikationen und individuellen digitalen Lösungen.
                 </p>
               </div>
 
@@ -325,8 +342,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         </div>
 
         {/* Footer info note */}
-        <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between text-xs text-white/50 font-mono">
-          <span>HEXACORE SOLUTIONS // LEGAL DEPT</span>
+        <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-white/50 font-mono">
+          <span>HEXACORE SOLUTIONS // RECHTLICHE HINWEISE</span>
           <span>STAND: {new Date().getFullYear()}</span>
         </div>
       </div>

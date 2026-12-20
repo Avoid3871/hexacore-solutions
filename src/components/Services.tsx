@@ -7,23 +7,23 @@ gsap.registerPlugin(ScrollTrigger);
 const services = [
   {
     n: '01',
-    title: 'Websites',
-    text: 'Individuell gestaltet und entwickelt. Schnell, klar und genau auf Ihre Marke zugeschnitten.',
+    title: 'Creative Direction',
+    text: 'Visuelle Konzepte, Typografie und klare Markenführung — durchdacht mit wirtschaftspsychologischem Blick.',
   },
   {
     n: '02',
-    title: 'Individuelle Lösungen',
-    text: 'Konfiguratoren, Kundenportale, Buchungssysteme und Schnittstellen, die zu Ihren Abläufen passen.',
+    title: 'Websites & Experiences',
+    text: 'Individuell gestaltet und entwickelt. Schnell, responsiv und ohne starre Baukasten-Vorlagen.',
   },
   {
     n: '03',
-    title: 'Design & Identität',
-    text: 'Visuelle Gestaltung, Typografie und durchdachte Nutzerführung, die Ihre Marke unverwechselbar machen.',
+    title: 'Digitale Systeme & KI',
+    text: 'Datenschutzfreundliche Prototypen, Schnittstellen und Lernprodukte wie Semestra (Local-First).',
   },
   {
     n: '04',
-    title: 'Betreuung',
-    text: 'Hosting, Wartung und Weiterentwicklung, damit Ihre Lösung dauerhaft läuft.',
+    title: 'Begleitung im Aufbau',
+    text: 'Direkter Austausch, ehrliches Feedback und schrittweise Weiterentwicklung von der Idee bis zum Launch.',
   },
 ];
 

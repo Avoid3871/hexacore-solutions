@@ -82,17 +82,17 @@ export const SemestraPreview = () => {
   return (
     <div className="min-h-screen bg-[#07090f] text-white flex flex-col">
       {/* Minimal Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#07090f]/85 backdrop-blur-xl px-5 py-4 sm:px-8 md:px-12 flex items-center justify-between gap-4">
-        <a href="/" className="font-bold tracking-tight text-white hover:opacity-80 transition-opacity">
-          HEXACORE <span className="font-mono text-xs text-white/45 font-normal ml-2">/ SEMESTRA</span>
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#07090f]/85 backdrop-blur-xl px-4 py-3.5 sm:px-8 sm:py-4 md:px-12 flex items-center justify-between gap-3">
+        <a href="/" className="font-bold tracking-tight text-sm sm:text-base text-white hover:opacity-80 transition-opacity whitespace-nowrap">
+          HEXACORE <span className="font-mono text-[10px] sm:text-xs text-white/45 font-normal ml-1.5 sm:ml-2">/ SEMESTRA</span>
         </a>
-        <div className="flex items-center gap-3 text-xs font-mono">
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-blue-300">
+        <div className="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs font-mono shrink-0">
+          <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-blue-300">
             opf.rocks 2026 · Bildung &amp; Nachwuchs
           </span>
           <a
             href="/"
-            className="rounded-full border border-white/20 px-3.5 py-1.5 hover:bg-white hover:text-black transition-colors"
+            className="rounded-full border border-white/20 px-3 py-1.5 sm:px-3.5 hover:bg-white hover:text-black transition-colors whitespace-nowrap"
           >
             ← Zurück
           </a>
@@ -118,7 +118,12 @@ export const SemestraPreview = () => {
           <p className="text-base sm:text-lg text-white/70 max-w-2xl leading-relaxed">
             Eine datenschutzfreundliche Local-First-Lernplattform für Studierende: Sie verbindet Vorlesungsfolien,
             optionale Aufnahmen (nur mit Einwilligung) und Übungsblätter zu kurzen, wissenschaftlich fundierten
-            Active-Recall-Einheiten — entwickelt mit Fokus auf die OTH Amberg-Weiden.
+            Active-Recall-Einheiten — konzipiert von <strong className="font-semibold text-white">Bruno Fischer</strong>{' '}
+            (Wirtschaftspsychologie, OTH Amberg-Weiden · Creative Direction &amp; Produktidee).
+          </p>
+
+          <p className="font-mono text-[11px] uppercase tracking-wider text-white/45">
+            Bruno Fischer · Schirmitz / Oberpfalz · Zukünftige Medienagentur Hexacore Solutions
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -236,10 +241,11 @@ export const SemestraPreview = () => {
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
-              <h3 className="font-semibold text-white">Offen &amp; ehrlich deklariert</h3>
+              <h3 className="font-semibold text-white">Über den Ersteller</h3>
               <p className="text-sm text-white/65 leading-relaxed">
-                Semestra ist aktuell ein Prototyp / Wettbewerbsbeitrag. Die Marken „Semestra“ und „Hexacore Solutions“
-                sind noch nicht markenrechtlich angemeldet; eine Gesellschaft (z. B. GbR) besteht noch nicht.
+                Konzipiert und gestaltet von <strong>Bruno Fischer</strong> (Wirtschaftspsychologie-Student an der
+                OTH Amberg-Weiden, Creative Direction). Die Marken „Semestra“ und „Hexacore Solutions“ sind noch
+                nicht angemeldet; eine Gesellschaft (z. B. GbR) besteht noch nicht.
               </p>
             </div>
           </div>

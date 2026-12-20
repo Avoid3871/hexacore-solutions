@@ -76,16 +76,30 @@ export const Hero = () => {
           <span className="font-mono text-[9px] tracking-[0.45em]">· · · · · · · ·</span>
           <span className="h-px flex-1 bg-white/25" />
         </div>
-        <div className="hx-sub ml-1 mt-2 text-xs uppercase tracking-[0.42em] text-white/80 sm:text-sm sm:tracking-[0.5em] md:text-base">
-          Solutions
+        <div className="hx-sub ml-1 mt-3 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg bg-black/55 px-3 py-1.5 backdrop-blur-[2px] text-xs uppercase tracking-[0.34em] text-white/90 sm:text-sm sm:tracking-[0.42em] md:text-base">
+          <span>Solutions</span>
+          <span className="hidden text-white/35 sm:inline">·</span>
+          <span className="font-mono text-[10px] tracking-[0.18em] text-white/75 sm:text-xs">
+            Creative Direction &amp; Digitale Systeme
+          </span>
         </div>
       </div>
 
-      <div className="absolute bottom-6 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-10 sm:left-6 sm:right-6 md:left-12 md:right-12">
-        <p className="hx-fade max-w-[75%] text-xs leading-relaxed text-white/60 sm:max-w-xs sm:text-sm md:text-base">
-          Medienagentur. Wir bauen Websites und individuelle Lösungen.
-        </p>
-        <span className="hx-fade shrink-0 font-mono text-[10px] uppercase tracking-widest text-white/50 sm:text-xs">Scroll ↓</span>
+      <div className="absolute bottom-6 left-5 right-5 flex flex-wrap items-end justify-between gap-4 sm:bottom-10 sm:left-6 sm:right-6 md:left-12 md:right-12">
+        <div className="hx-fade space-y-2.5 rounded-xl bg-black/65 p-3.5 backdrop-blur-sm border border-white/10 max-w-full sm:max-w-md sm:p-4">
+          <p className="text-xs leading-relaxed text-white/80 sm:text-sm md:text-base">
+            Zukünftige Medienagentur von Bruno Fischer (Oberpfalz) — Webdesign, Creative Direction und KI-gestützte Lernprodukte.
+          </p>
+          <a
+            href="/semestra"
+            className="inline-flex items-center gap-2 rounded-full border border-blue-400/40 bg-blue-500/15 px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-wider text-blue-200 transition-colors hover:border-blue-300 hover:bg-blue-500/25 hover:text-white whitespace-nowrap"
+          >
+            <span className="sm:hidden">Semestra Prototyp (opf.rocks)</span>
+            <span className="hidden sm:inline">Aktueller Prototyp: Semestra (opf.rocks)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <span className="hx-fade shrink-0 rounded-full bg-black/60 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-white/65 backdrop-blur-[2px] sm:text-xs">Scroll ↓</span>
       </div>
     </section>
   );

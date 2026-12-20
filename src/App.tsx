@@ -4,6 +4,7 @@ import { Background } from './components/Background';
 import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
+import { About } from './components/About';
 import { Statement } from './components/Statement';
 import { Process } from './components/Process';
 import { Contact } from './components/Contact';
@@ -38,6 +39,7 @@ export const App = () => {
       <Nav />
       <main>
         <Hero />
+        <About />
         <Services />
         <Statement />
         <Process />

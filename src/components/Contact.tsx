@@ -45,7 +45,9 @@ export const Contact = () => {
 
   return (
     <section id="kontakt" ref={root} className="relative z-10 px-5 pb-20 pt-24 sm:px-6 sm:pb-24 sm:pt-32 md:px-12 md:pt-48">
-      <p className="mb-10 font-mono text-[10px] uppercase tracking-widest text-white/50 sm:mb-16 sm:text-xs">Kontakt</p>
+      <p className="mb-10 font-mono text-[10px] uppercase tracking-widest text-white/50 sm:mb-16 sm:text-xs">
+        Kontakt // Bruno Fischer · Schirmitz (Oberpfalz)
+      </p>
       <h2 className="ct-title mb-12 text-[clamp(2.5rem,9vw,8rem)] font-bold leading-[0.95] tracking-tighter sm:mb-20">
         <span className="block overflow-hidden pb-[0.08em]">
           <span className="ct-line block">Lassen Sie uns</span>
@@ -84,6 +86,9 @@ export const Contact = () => {
           </button>
           <a href={`mailto:${EMAIL}`} className="break-all text-sm text-white/60 transition-colors hover:text-white sm:text-base">
             {EMAIL}
+          </a>
+          <a href="tel:+4915202320833" className="font-mono text-xs text-white/50 transition-colors hover:text-white sm:text-sm">
+            015202320833
           </a>
         </div>
       </form>

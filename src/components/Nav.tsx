@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { SoundToggle } from './SoundController';
 
 const links = [
+  { id: 'ueber', label: 'Über mich' },
   { id: 'leistungen', label: 'Leistungen' },
   { id: 'ablauf', label: 'Ablauf' },
   { id: 'kontakt', label: 'Kontakt' },

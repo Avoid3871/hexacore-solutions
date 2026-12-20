@@ -5,10 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
-  { n: '01', title: 'Gespräch', text: 'Wir hören zu, klären Ziele und Rahmen und sagen ehrlich, was sinnvoll ist.' },
-  { n: '02', title: 'Konzept', text: 'Struktur, Design und Funktionsumfang, abgestimmt, bevor die erste Zeile Code entsteht.' },
-  { n: '03', title: 'Umsetzung', text: 'Entwicklung mit regelmäßigen Zwischenständen, die Sie jederzeit ansehen können.' },
-  { n: '04', title: 'Launch', text: 'Test, Livegang und Übergabe. Auf Wunsch betreuen wir die Lösung weiter.' },
+  { n: '01', title: 'Gespräch', text: 'Ich höre zu, kläre Ziele und Rahmen und sage offen, was sinnvoll und realistisch umsetzbar ist.' },
+  { n: '02', title: 'Konzept', text: 'Creative Direction, Struktur und Funktionsumfang — abgestimmt, bevor die erste Zeile Code entsteht.' },
+  { n: '03', title: 'Umsetzung', text: 'Entwicklung in klaren Zwischenständen, die Sie jederzeit live testen und mitgestalten können.' },
+  { n: '04', title: 'Launch', text: 'Feinschliff, Test und Übergabe. Auf Wunsch begleite ich die Weiterentwicklung Schritt für Schritt.' },
 ];
 
 export const Process = () => {

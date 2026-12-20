@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const text = 'Keine Vorlagen. Kein Baukasten. Jede Seite wird von Grund auf für ein Unternehmen gebaut.';
+const text = 'Keine Vorlagen. Kein Baukasten. Jedes digitale Konzept entsteht mit klarem Blick auf Gestaltung, Funktion und echte Nutzung.';
 
 export const Statement = () => {
   const root = useRef<HTMLElement>(null);
