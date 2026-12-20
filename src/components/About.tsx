@@ -7,18 +7,18 @@ gsap.registerPlugin(ScrollTrigger);
 const pillars = [
   {
     label: 'Studium & Standort',
-    value: 'Wirtschaftspsychologie · OTH Amberg-Weiden',
-    detail: 'Schirmitz bei Weiden i.d.OPf. — verwurzelt in der Oberpfalz.',
+    value: 'Erstsemester Wirtschaftspsychologie · OTH Amberg-Weiden',
+    detail: 'Standort Weiden i.d.OPf. — ansässig in Schirmitz (Oberpfalz).',
   },
   {
     label: 'Schwerpunkte',
     value: 'Creative Direction & Webdesign',
-    detail: 'Markenauftritte, UX/UI-Systeme und typografische Klarheit ohne Baukasten.',
+    detail: 'Markenauftritte, UX/UI-Systeme und typografische Klarheit — aufgebaut neben dem Studium.',
   },
   {
-    label: 'Fokus aktuell',
-    value: 'KI-gestützte Lernprodukte',
-    detail: 'Praxisnahe, datenschutzfreundliche Prototypen mit echtem Nutzen für Studierende.',
+    label: 'Warum Semestra?',
+    value: 'Evidenzbasiert & alltagstauglich',
+    detail: 'Hilft beim Selbstorganisieren, diszipliniert Dranbleiben und nachhaltigen Lernen.',
   },
 ];
 
@@ -58,10 +58,25 @@ export const About = () => {
             </h2>
             <p className="max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
               Hinter Hexacore Solutions steht noch keine große Agentur und keine eingetragene Gesellschaft — sondern
-              ich: <strong className="font-semibold text-white">Bruno Fischer</strong>, Wirtschaftspsychologie-Student
-              an der <strong className="font-semibold text-white">OTH Amberg-Weiden</strong> aus Schirmitz in der
-              Oberpfalz. Ich verbinde psychologisch gedachte Nutzerführung mit sauberer Gestaltung und moderner
-              Web-Entwicklung — mit dem Ziel, daraus Schritt für Schritt eine eigenständige Medienagentur aufzubauen.
+              ich: <strong className="font-semibold text-white">Bruno Fischer</strong>,{' '}
+              <strong className="font-semibold text-white">Erstsemester-Student</strong> für Wirtschaftspsychologie an
+              der <strong className="font-semibold text-white">OTH Amberg-Weiden (Standort Weiden)</strong> aus
+              Schirmitz. <strong className="font-semibold text-white">Neben dem Studium</strong> baue ich sowohl
+              Hexacore Solutions als zukünftige Medienagentur als auch Semestra auf.
+            </p>
+            <p className="max-w-2xl text-sm leading-relaxed text-white/65 sm:text-base">
+              Der Auslöser für Semestra war ein sehr reales Problem aus dem Hochschulalltag: An der OTH fällt es
+              vielen schwer, sich selbst strukturiert zu organisieren und zwischen Folien, Abgaben und Klausuren
+              diszipliniert dranzubleiben. Deshalb entsteht Semestra konsequent auf Basis unseres{' '}
+              <a
+                href="/papers/Evidenzbasierte_Lernmethoden_Deep_Research_Report.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-blue-300 underline decoration-blue-300/40 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+              >
+                25-seitigen evidenzbasierten Deep-Research-Reports (PDF ↗)
+              </a>
+              {' '}— damit Studierende leichter lernen und dranbleiben können.
             </p>
             <div className="grid gap-6 pt-4 sm:grid-cols-3 border-t border-white/10">
               {pillars.map((item) => (

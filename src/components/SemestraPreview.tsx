@@ -104,7 +104,7 @@ export const SemestraPreview = () => {
         <section className="space-y-6">
           <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
             <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-emerald-300">
-              Prototyp · OTH Amberg-Weiden
+              Erstsemester · OTH Amberg-Weiden, Standort Weiden
             </span>
             <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-white/70">
               Wettbewerbsbeitrag opf.rocks 2026
@@ -118,12 +118,13 @@ export const SemestraPreview = () => {
           <p className="text-base sm:text-lg text-white/70 max-w-2xl leading-relaxed">
             Eine datenschutzfreundliche Local-First-Lernplattform für Studierende: Sie verbindet Vorlesungsfolien,
             optionale Aufnahmen (nur mit Einwilligung) und Übungsblätter zu kurzen, wissenschaftlich fundierten
-            Active-Recall-Einheiten — konzipiert von <strong className="font-semibold text-white">Bruno Fischer</strong>{' '}
-            (Wirtschaftspsychologie, OTH Amberg-Weiden · Creative Direction &amp; Produktidee).
+            Active-Recall-Einheiten — entwickelt neben dem Studium von{' '}
+            <strong className="font-semibold text-white">Bruno Fischer</strong>{' '}
+            (Erstsemester · OTH Amberg-Weiden, Standort Weiden · Creative Direction &amp; Produktidee).
           </p>
 
           <p className="font-mono text-[11px] uppercase tracking-wider text-white/45">
-            Bruno Fischer · Schirmitz / Oberpfalz · Zukünftige Medienagentur Hexacore Solutions
+            Bruno Fischer · Erstsemester Wirtschaftspsychologie (Standort Weiden) · Schirmitz / Oberpfalz
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -139,6 +140,32 @@ export const SemestraPreview = () => {
             >
               Wissenschaft &amp; Architektur
             </a>
+          </div>
+        </section>
+
+        {/* Problem & Answer Block */}
+        <section id="problem" className="grid gap-6 rounded-3xl border border-white/10 bg-white/[0.025] p-6 sm:p-8 lg:grid-cols-2 lg:gap-10 lg:p-10">
+          <div className="space-y-3">
+            <p className="font-mono text-xs uppercase tracking-widest text-amber-300">Das Problem an der OTH</p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Selbstorganisation ist oft die größte Hürde.
+            </h2>
+            <p className="text-sm sm:text-base text-white/70 leading-relaxed">
+              Im Alltag an der OTH Amberg-Weiden (Standort Weiden) ist es gerade ab dem ersten Semester häufig
+              schwierig, sich selbst sauber zu organisieren: verstreute PDF-Skripte, enge Klausurphasen und wenig
+              Feedback führen schnell zu Aufschieberitis und spätem Bulimielernen.
+            </p>
+          </div>
+          <div className="space-y-3 lg:border-l lg:border-white/10 lg:pl-10">
+            <p className="font-mono text-xs uppercase tracking-widest text-emerald-300">Unsere Antwort</p>
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight">
+              Leichter lernen, disziplinierter dranbleiben — evidenzbasiert.
+            </h3>
+            <p className="text-sm sm:text-base text-white/70 leading-relaxed">
+              Semestra bündelt Fächer, Stundenplan, aktive Übungsfragen, Probeklausuren und einen ruhigen Fokus-Timer
+              an einem Ort. Jede Lernmechanik orientiert sich an belegter Forschung statt an Bauchgefühl — damit
+              Studierende klar sehen, was als Nächstes dran ist, und Schritt für Schritt dranbleiben.
+            </p>
           </div>
         </section>
 
@@ -210,10 +237,31 @@ export const SemestraPreview = () => {
               Die Wissenschaft hinter Semestra
             </h2>
             <p className="text-sm sm:text-base text-white/65 mt-2 max-w-3xl leading-relaxed">
-              Grundlage ist ein 25-seitiger Deep-Research-Report mit über 70 Primärstudien und Meta-Analysen
-              (N &gt; 150.000). Statt fragwürdiger „Lerntypen“ setzt Semestra konsequent auf belegte Methoden:
-              Active Recall, FSRS Spaced Repetition, Interleaving und das KLI-Framework.
+              Der <strong className="text-white">evidenzbasierte 25-seitige Deep-Research-Report</strong> mit über 70
+              Primärstudien und Meta-Analysen (N &gt; 150.000) wurde direkt genutzt, um Semestra zu konzipieren und zu
+              bauen. Statt fragwürdiger „Lerntypen“ setzt die Plattform konsequent auf belegte Methoden: Active Recall,
+              FSRS Spaced Repetition, Interleaving und das KLI-Framework.
             </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href="/papers/Evidenzbasierte_Lernmethoden_Deep_Research_Report.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-2xl sm:rounded-full bg-blue-600 hover:bg-blue-500 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
+              >
+                <span>Deep-Research-Report öffnen (PDF)</span>
+                <span className="font-mono text-[11px] opacity-85 whitespace-nowrap">25 S. · 31 Methoden ↗</span>
+              </a>
+              <a
+                href="/papers/University_AI_Research_Paper.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 hover:bg-white/10 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
+              >
+                <span>Architektur &amp; System-Paper (PDF)</span>
+                <span className="font-mono text-[11px] opacity-75">↗</span>
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
@@ -243,9 +291,10 @@ export const SemestraPreview = () => {
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
               <h3 className="font-semibold text-white">Über den Ersteller</h3>
               <p className="text-sm text-white/65 leading-relaxed">
-                Konzipiert und gestaltet von <strong>Bruno Fischer</strong> (Wirtschaftspsychologie-Student an der
-                OTH Amberg-Weiden, Creative Direction). Die Marken „Semestra“ und „Hexacore Solutions“ sind noch
-                nicht angemeldet; eine Gesellschaft (z. B. GbR) besteht noch nicht.
+                Neben dem Studium konzipiert und gestaltet von <strong>Bruno Fischer</strong> (Erstsemester ·
+                Wirtschaftspsychologie an der OTH Amberg-Weiden, Standort Weiden · Creative Direction). Die Marken
+                „Semestra“ und „Hexacore Solutions“ sind noch nicht angemeldet; eine Gesellschaft (z. B. GbR) besteht
+                noch nicht.
               </p>
             </div>
           </div>
