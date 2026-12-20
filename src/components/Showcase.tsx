@@ -216,7 +216,7 @@ export const Showcase = () => {
             AGB
           </button>
         </div>
-        <a href="mailto:contact@hexacore-solutions.de" className="transition-colors hover:text-white">Start a project ↗</a>
+        <a href="mailto:fischbrun@gmail.com" className="transition-colors hover:text-white">Start a project ↗</a>
       </footer>
 
       <LegalModal

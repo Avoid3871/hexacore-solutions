@@ -131,10 +131,10 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                   <br />
                   E-Mail:{' '}
                   <a
-                    href="mailto:contact@hexacore-solutions.de"
+                    href="mailto:fischbrun@gmail.com"
                     className="text-white underline hover:opacity-80"
                   >
-                    contact@hexacore-solutions.de
+                    fischbrun@gmail.com
                   </a>
                 </p>
               </div>
@@ -205,8 +205,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                   </a>
                   <br />
                   E-Mail:{' '}
-                  <a href="mailto:contact@hexacore-solutions.de" className="text-white underline hover:opacity-80">
-                    contact@hexacore-solutions.de
+                  <a href="mailto:fischbrun@gmail.com" className="text-white underline hover:opacity-80">
+                    fischbrun@gmail.com
                   </a>
                 </div>
               </div>

@@ -129,16 +129,24 @@ export const SemestraPreview = () => {
 
           <div className="flex flex-wrap gap-3 pt-1">
             <a
-              href="#vorschau"
+              href="/semestra-app/"
               className="rounded-full bg-blue-600 hover:bg-blue-500 px-6 py-3 text-sm font-semibold text-white transition-colors"
             >
-              App-Vorschau ansehen ↓
+              Interaktive Live-Demo starten ↗
             </a>
             <a
-              href="#wissenschaft"
+              href="https://github.com/Avoid3871/semestra-public"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full border border-white/20 hover:bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors"
             >
-              Wissenschaft &amp; Architektur
+              Quellcode auf GitHub (public) ↗
+            </a>
+            <a
+              href="#vorschau"
+              className="rounded-full border border-white/15 hover:bg-white/10 px-5 py-3 text-sm font-medium text-white/80 transition-colors"
+            >
+              Screenshots ↓
             </a>
           </div>
         </section>
@@ -297,6 +305,77 @@ export const SemestraPreview = () => {
                 noch nicht.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Roadmap: Beta- & Testing-Phase */}
+        <section id="roadmap" className="space-y-5">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-blue-400">Roadmap</p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">
+              Wie es nach der Beta- &amp; Testing-Phase weitergeht
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="rounded-2xl border border-blue-400/35 bg-blue-500/10 p-5 space-y-2">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-blue-300">
+                Jetzt · Beta &amp; Testing
+              </span>
+              <h3 className="font-semibold text-white">Pilotphase an der OTH Weiden</h3>
+              <p className="text-sm text-white/75 leading-relaxed">
+                Erster Einsatz mit echten Vorlesungsfolien, .ics-Stundenplänen und Feedback von Erstsemester-Studierenden.
+                Vorbereitung auf das opf.rocks Publikumsvoting (ab 17. Januar 2027).
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-white/45">
+                Nächster Schritt · Q1 2027
+              </span>
+              <h3 className="font-semibold text-white">Weitere Studiengänge &amp; Hochschulen</h3>
+              <p className="text-sm text-white/65 leading-relaxed">
+                Ausbau auf weitere Fakultäten in Amberg und Weiden sowie die Oberpfalz, verbesserter lokaler
+                Ollama-Offline-Modus und stabilere PDF-/BBB-Verarbeitung.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-white/45">
+                Ausblick · Ab Q2 2027
+              </span>
+              <h3 className="font-semibold text-white">Desktop-Installer &amp; Gründung</h3>
+              <p className="text-sm text-white/65 leading-relaxed">
+                Einfache Tauri-Installation für macOS &amp; Windows, rechtliche Prüfung von Marke/Gesellschaftsform
+                sowie juristisch geprüftes DSGVO-/Impressum-Paket für einen öffentlichen Start.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Open Source Credits */}
+        <section id="credits" className="space-y-4 border-t border-white/10 pt-10">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-white/45">Open-Source-Credits &amp; Transparenz</p>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight mt-1">Eingesetzte Open-Source-Komponenten</h2>
+            <p className="text-xs sm:text-sm text-white/55 mt-1">
+              Semestra baut auf etablierter Open-Source-Software auf — lokalen Datenschutz ermöglichen unter anderem:
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            {[
+              { name: 'whisper.cpp / faster-whisper', lic: 'MIT', role: 'Lokale Spracherkennung' },
+              { name: 'FFmpeg (CLI)', lic: 'LGPL / GPL', role: 'Audio-Transkodierung' },
+              { name: 'PDF.js (pdfjs-dist)', lic: 'Apache 2.0', role: 'PDF-Textextraktion' },
+              { name: 'ical.js', lic: 'MPL 2.0', role: '.ics-Stundenplan-Import' },
+              { name: 'SQLite (node:sqlite)', lic: 'Public Domain', role: 'Lokale Datenbank' },
+              { name: 'Node.js', lic: 'MIT', role: 'Lokales Backend' },
+              { name: 'React & Vite', lic: 'MIT', role: 'Web-Preview' },
+              { name: 'Ollama (optional)', lic: 'MIT', role: 'Lokale KI offline' },
+            ].map((item) => (
+              <div key={item.name} className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5 space-y-1">
+                <div className="font-semibold text-white">{item.name}</div>
+                <div className="text-white/55">{item.role}</div>
+                <div className="font-mono text-[10px] text-blue-300">{item.lic}</div>
+              </div>
+            ))}
           </div>
         </section>
       </main>

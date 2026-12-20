@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const EMAIL = 'contact@hexacore-solutions.de';
+const EMAIL = 'fischbrun@gmail.com';
 
 export const Contact = () => {
   const root = useRef<HTMLElement>(null);

@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <script src="./demo-shim.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semestra — Dein Lernbereich</title>
+  <meta name="theme-color" content="#0071e3">
+  <link rel="icon" href="tutor.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tutor.css">
+  <link rel="stylesheet" href="planner.css">
+</head>
+<body class="booting">
+  <div class="app-container">
+    <!-- ====================================================================
+         macOS SIDEBAR (228px Width, Apple Style Navigation)
+         ==================================================================== -->
+    <aside class="sidebar">
+      <!-- App Brand Header -->
+      <div class="logo-area">
+        <h1 class="wordmark"><img src="tutor.svg" alt="">Semestra</h1>
+      </div>
+
+      <!-- Navigation Links (Sorted by Study Workflow: 9 Core Screens) -->
+      <ul class="nav-links">
+        <li>
+          <button type="button" class="nav-item active" data-tab="learning" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span>Lernen</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="import">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+              <path d="M12 12v9"/>
+              <path d="m8 17 4 4 4-4"/>
+            </svg>
+            <span>Material</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="courses">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="7" x="3" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="14" rx="1"/>
+              <rect width="7" height="7" x="3" y="14" rx="1"/>
+            </svg>
+            <span>Fächer</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="synergy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span>Verbindungen</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="ghostwriter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            <span>Probeklausur</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="science">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2v7.31L4.8 18a2 2 0 0 0 1.72 3h10.96a2 2 0 0 0 1.72-3L14 9.31V2"/>
+              <path d="M8.5 2h7"/>
+              <path d="M7 16h10"/>
+            </svg>
+            <span>Wissenschaft</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="record">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+            </svg>
+            <span>Aufnahme</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="vault">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
+              <path d="M6 6h10"/>
+              <path d="M6 10h10"/>
+            </svg>
+            <span>Bibliothek</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="schedule">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2"/>
+              <line x1="16" x2="16" y1="2" y2="6"/>
+              <line x1="8" x2="8" y1="2" y2="6"/>
+              <line x1="3" x2="21" y1="10" y2="10"/>
+            </svg>
+            <span>Plan</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="timer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/>
+              <path d="M12 9v4l2.5 2.5"/>
+              <path d="M9 2h6"/>
+            </svg>
+            <span>Fokus</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="nav-item" data-tab="ai-settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="16" height="16" x="4" y="4" rx="2"/>
+              <rect width="6" height="6" x="9" y="9" rx="1"/>
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+            </svg>
+            <span>KI-Setup</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Compact Persistent Focus Timer (Expands upward as popover) -->
+      <section id="sidebar-focus-timer" aria-label="Fokus-Timer"></section>
+
+      <!-- User Profile Card in Sidebar Footer (Dynamic & Interactive Onboarding Trigger) -->
+      <div class="sidebar-profile-card" id="sidebar-user-card" role="button" tabindex="0" aria-label="Profil bearbeiten" style="cursor: pointer;" title="Klicken: Profil, Hochschule & Onboarding verwalten">
+        <div class="sidebar-profile-header">
+          <div class="sidebar-avatar" id="sidebar-user-avatar">T</div>
+          <div class="sidebar-profile-info">
+            <div class="sidebar-profile-level">
+              <span id="sidebar-profile-level-badge">Level 1</span>
+              <span style="color: #ffd700;">👑</span>
+            </div>
+            <div class="sidebar-profile-sub" id="sidebar-user-university">Hochschule wählen</div>
+          </div>
+        </div>
+        <div class="sidebar-xp-track">
+          <div class="sidebar-xp-fill" id="sidebar-xp-fill" style="width: 0%;"></div>
+        </div>
+        <div class="sidebar-xp-label">
+          <span id="sidebar-xp-label-text">0 / 100 XP</span>
+          <span id="sidebar-user-fullname">Mein Profil</span>
+        </div>
+      </div>
+      <div class="sidebar-legal-links">
+        <button type="button" class="sidebar-legal-btn" id="btn-open-impressum">Impressum</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="sidebar-legal-btn" id="btn-open-datenschutz">Datenschutz</button>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         MAIN VIEWPORT
+         ==================================================================== -->
+    <main class="main-view">
+      <!-- Minimalist macOS Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-heading-row">
+            <h2 class="topbar-title" id="page-title" tabindex="-1">Lernen</h2>
+            <span class="topbar-meta-chip" id="study-label"></span>
+          </div>
+          <span class="topbar-subtitle" id="topbar-subtitle"></span>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="topbar-course-wrap" style="position: relative;">
+            <div class="topbar-course-pill" id="topbar-course-pill" title="Aktiven Kurs schnell wechseln" style="cursor: pointer;">
+              <span id="duo-active-course-pill">Kurs wählen</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <div id="topbar-course-popover" class="topbar-popover-menu" style="display: none;"></div>
+          </div>
+
+          <button type="button" class="topbar-pill-btn topbar-pill-purple" id="btn-open-diagnostic-assessment" title="Evidenzbasierte Lern-DNA kalibrieren">
+            <span id="topbar-profile-label">Lernprofil</span>
+          </button>
+
+          <button class="topbar-ai-pill topbar-pill-btn" id="topbar-debug-indicator" title="KI-Verbindungsstatus">
+            <span class="pulse-dot" id="topbar-health-dot"></span>
+            <span id="topbar-provider-name">KI-Setup</span>
+          </button>
+
+          <button id="guide-open" class="guide-trigger" title="Kurze Einführung" aria-label="Kurze Einführung">?</button>
+
+          <span class="status-badge status-ready" id="topbar-system-status">Bereit</span>
+          <select id="mic-select" class="mic-select" aria-label="Audioquelle auswählen">
+            <option value="mic">Mikrofon</option>
+            <option value="system">Systemaudio</option>
+          </select>
+          <button type="button" class="topbar-icon-btn" aria-label="Benachrichtigungen" title="Benachrichtigungen">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================================================================
+           SCREEN 1: LERNEN & PRACTICE (Visual Centerpiece)
+           ================================================================== -->
+      <div class="content-body" id="tab-learning">
+        <!-- Visible horizontal segmented course selector bar -->
+        <details id="campus-notes" hidden></details>
+        <section id="welcome" hidden>
+          <div class="page-stack" aria-hidden="true"><i></i><i></i><i><img src="tutor.svg" alt=""></i></div>
+          <h2 id="start-title">Deine erste Lernrunde</h2>
+          <p id="start-copy">Wähle ein Fach und lade ein Skript hoch. Oder starte mit einer eigenen Frage und Lösung.</p>
+          <button class="ink" id="start-course">Material hinzufügen <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <button class="guide-link" id="start-tour">Kurze Einführung</button>
+          <button class="guide-link" id="start-plan" hidden></button>
+        </section>
+        <div id="duo-course-selector" class="duo-course-selector-bar"></div>
+
+        <!-- Tages-Kompass mit Live-Uhr & Klausur-Countdown -->
+        <section class="daily-compass-banner learning-today-hero" id="daily-compass-banner">
+          <div class="today-hero-left">
+            <div class="today-clock-badge" aria-label="Aktuelle Uhrzeit">
+              <strong id="learning-live-clock">--:--</strong>
+              <span id="learning-live-date">Heute</span>
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <strong style="font-size: 1rem; color: var(--text-primary);" id="compass-greeting-title">Dein Lernplan</strong>
+                <span class="exam-countdown-chip" id="learning-exam-countdown" hidden></span>
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.2rem;" id="compass-mission-sub">
+                Ein kurzer Schritt pro Tag — alles direkt aus deinen Unterlagen.
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" id="btn-compass-synergy-sprint" style="font-size: 0.78rem; padding: 0.42rem 0.8rem;">
+              ⚡ Verbindungen
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-compass-ghostwriter" style="font-size: 0.78rem; padding: 0.42rem 0.8rem;">
+              📑 Probeklausur
+            </button>
+          </div>
+        </section>
+
+        <!-- Section A: Learning Overview & Section B: Gamification Grid -->
+        <div class="duo-overview-grid">
+          <!-- Left: Exam Readiness Circular Progress Card -->
+          <section class="readiness-ring-card">
+            <div class="readiness-ring-wrapper">
+              <svg class="readiness-ring-svg" viewBox="0 0 74 74">
+                <circle class="readiness-ring-bg" cx="37" cy="37" r="32" />
+                <circle class="readiness-ring-progress" id="readiness-circle-progress" cx="37" cy="37" r="32" />
+              </svg>
+              <div class="readiness-ring-text" id="readiness-score">–</div>
+            </div>
+            <div class="readiness-info">
+              <div class="readiness-title">Exam Readiness</div>
+              <div class="readiness-meta-row">
+                Prognose: <strong id="readiness-grade" style="color: var(--accent-green);">–</strong>
+              </div>
+              <div class="readiness-meta-row">
+                Stoff-Abdeckung: <strong id="readiness-coverage" style="color: var(--accent-blue);">–</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right: Gamification 4-Card Horizontal Row -->
+          <section class="duo-gamify-grid">
+            <div class="gamify-metric-card" title="Tägliche Lernserie">
+              <span class="gamify-metric-icon">🔥</span>
+              <span class="gamify-metric-value" id="duo-streak-count">0</span>
+              <span class="gamify-metric-label">Tage Serie</span>
+            </div>
+            <div class="gamify-metric-card" title="Erfahrungspunkte gesamt">
+              <span class="gamify-metric-icon">💎</span>
+              <span class="gamify-metric-value" id="duo-total-xp-display">0</span>
+              <span class="gamify-metric-label">XP gesamt</span>
+            </div>
+            <div class="gamify-metric-card" id="duo-hearts-container" title="3 Leben für diese Lerneinheit">
+              <span class="gamify-metric-icon">❤️</span>
+              <span class="gamify-metric-value" id="duo-hearts-display">3/3</span>
+              <span class="gamify-metric-label">Leben</span>
+            </div>
+            <div class="gamify-metric-card" title="Akademisches Level">
+              <span class="gamify-metric-icon">👑</span>
+              <span class="gamify-metric-value" id="duo-level-badge" style="font-size: 0.95rem;">Level 2</span>
+              <span class="gamify-metric-label">Lernlevel</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Section C: Interactive Quiz Hero Card (Concept Centerpiece) -->
+        <section class="quiz-hero-card">
+          <!-- Top Row: Progress, Badges & Audio Toggle -->
+          <div class="quiz-top-meta">
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+              <span style="font-size: 0.84rem; font-weight: 500; color: var(--text-secondary);" id="duo-question-counter-label">
+                Frage <strong id="duo-question-num" style="color: var(--text-primary);">1</strong> von <span id="duo-question-total">5</span>
+              </span>
+              <span id="duo-phase-badge" class="signal-tag" style="background: var(--accent-purple-subtle); color: var(--accent-purple); border-color: var(--accent-purple-border); font-weight: 600;">
+                DRILL
+              </span>
+              <span id="duo-type-badge" class="signal-tag">
+                Multiple Choice
+              </span>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary" id="btn-duo-hint" style="font-size: 0.75rem; padding: 0.25rem 0.65rem; border-color: rgba(255, 159, 10, 0.4); color: #FF9F0A;" title="Progressives Scaffolding nach Sweller (1988) ohne sofortigen Lösungsverrat">
+                💡 Tipp (1/3)
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-duo-tutor" style="font-size: 0.75rem; padding: 0.25rem 0.65rem; border-color: rgba(191, 90, 242, 0.4); color: #BF5AF2;" title="Sokratischer KI-Tutor angepasst an deine Lern-DNA">
+                🧠 Lern-DNA Tutor
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-duo-feynman" style="font-size: 0.75rem; padding: 0.25rem 0.65rem; border-color: rgba(48, 209, 88, 0.4); color: #30D158;" title="Feynman-Check: Erkläre das Konzept in eigenen Worten">
+                🎙️ Feynman
+              </button>
+              <button class="btn btn-secondary" id="btn-toggle-source" style="display: none; font-size: 0.75rem; padding: 0.25rem 0.65rem;">
+                Quelle anzeigen
+              </button>
+              <span class="signal-tag" id="duo-xp" style="background: var(--accent-orange-subtle); color: var(--accent-orange); border-color: var(--accent-orange-border); font-weight: 600;">
+                0 XP Session
+              </span>
+              <button type="button" class="btn btn-secondary" id="duo-sound-toggle" aria-pressed="false" aria-label="Antworttöne einschalten" style="font-size: 0.75rem; padding: 0.25rem 0.55rem;">
+                Ton: An
+              </button>
+            </div>
+          </div>
+
+          <!-- Session Progress Track -->
+          <div id="duo-progress" class="quiz-progress-track" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="duo-progress-bar" class="quiz-progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <!-- Source Provenance Card (Concept Image Match: "Quelle: Vorlesung 3, Folie 14") -->
+          <div id="duo-source-box" class="quiz-source-card" style="display: none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-blue); flex-shrink: 0; margin-top: 2px;"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+            <div>
+              <div class="quiz-source-title" id="duo-source-title">Vorlesungsquelle:</div>
+              <div id="duo-source-snippet" style="font-style: italic; line-height: 1.45;"></div>
+            </div>
+          </div>
+
+          <!-- Progressive Scaffolding Hint Drawer (Sweller 1988) -->
+          <div id="duo-hint-box" style="display: none; margin-top: 0.75rem; padding: 0.75rem 1rem; background: rgba(255, 159, 10, 0.08); border: 1px solid rgba(255, 159, 10, 0.35); border-radius: 10px; font-size: 0.84rem; color: var(--text-primary); line-height: 1.5;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+              <strong style="color: #FF9F0A; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em;" id="duo-hint-title">💡 Kognitives Lösungsgerüst (Stufe 1/3)</strong>
+              <button type="button" class="btn btn-ghost" id="btn-duo-hint-next-tier" style="font-size: 0.72rem; padding: 0.15rem 0.5rem; color: #FF9F0A;">Nächste Tipp-Stufe →</button>
+            </div>
+            <div id="duo-hint-content">Lade Hinweis…</div>
+          </div>
+
+          <!-- Socratic AI Tutor Drawer (Personalized to User's Cognitive Learning DNA) -->
+          <div id="duo-tutor-box" style="display: none; margin-top: 0.75rem; padding: 0.85rem 1rem; background: rgba(191, 90, 242, 0.08); border: 1px solid rgba(191, 90, 242, 0.35); border-radius: 10px; font-size: 0.84rem; color: var(--text-primary); line-height: 1.55;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+              <strong style="color: #BF5AF2; font-size: 0.8rem;" id="duo-tutor-header">🧠 Sokratischer KI-Tutor (Angepasst an deine Lern-DNA)</strong>
+              <button type="button" class="btn btn-ghost" id="btn-close-duo-tutor" style="font-size: 0.74rem; padding: 0.1rem 0.4rem;">✕</button>
+            </div>
+            <div id="duo-tutor-response" style="margin-bottom: 0.65rem; white-space: pre-wrap;">Erstelle maßgeschneiderte Erklärung…</div>
+            <div style="display: flex; gap: 0.45rem;">
+              <input type="text" id="duo-tutor-question-input" class="mic-select" style="flex: 1; font-size: 0.8rem; padding: 0.4rem 0.65rem;" placeholder="Rückfrage stellen (z.B. „Gib mir eine Alltags-Analogie“ oder „Warum gilt das hier?“)" />
+              <button type="button" class="btn btn-primary" id="btn-duo-tutor-ask" style="font-size: 0.78rem; padding: 0.4rem 0.85rem;">Fragen</button>
+            </div>
+          </div>
+
+          <!-- Feynman Self-Explanation Drawer (Chi 2014 Constructive Mode) -->
+          <div id="duo-feynman-box" style="display: none; margin-top: 0.75rem; padding: 0.85rem 1rem; background: rgba(48, 209, 88, 0.07); border: 1px solid rgba(48, 209, 88, 0.35); border-radius: 10px; font-size: 0.84rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <strong style="color: #30D158; font-size: 0.82rem;">🎙️ Feynman-Technik: Erkläre das Prinzip einem Erstsemester in 1–2 eigenen Sätzen</strong>
+              <button type="button" class="btn btn-ghost" id="btn-close-duo-feynman" style="font-size: 0.74rem; padding: 0.1rem 0.4rem;">✕</button>
+            </div>
+            <textarea id="duo-feynman-textarea" class="ghostwriter-answer-textarea" style="min-height: 68px; font-size: 0.82rem; padding: 0.5rem 0.75rem; margin-bottom: 0.5rem;" placeholder="Erkläre den Kerngedanken ohne Auswendiglernen in deinen eigenen Worten..."></textarea>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div id="duo-feynman-feedback" style="font-size: 0.78rem; color: var(--text-secondary);">Wissenschaftlich belegt: Aktives Umformulieren verdoppelt die Klausur-Transferleistung (Chi et al., 2014).</div>
+              <button type="button" class="btn btn-primary" id="btn-duo-feynman-submit" style="font-size: 0.78rem; padding: 0.4rem 0.9rem;">Erklärung prüfen</button>
+            </div>
+          </div>
+
+          <!-- Main Question Prompt -->
+          <h3 class="quiz-prompt-text" id="duo-question-prompt" tabindex="-1">
+            Lade Lerneinheit...
+          </h3>
+
+          <!-- Metacognitive Confidence Calibration Bar (Dunlosky & Rawson 2012 — Dunning-Kruger Detector) -->
+          <div id="duo-confidence-bar" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; padding: 0.5rem 0.75rem; background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border); border-radius: 9px;">
+            <span style="font-size: 0.76rem; color: var(--text-secondary); font-weight: 500;">
+              🎯 <strong>Metakognitive Sicherheits-Kalibrierung:</strong> Wie sicher bist du dir vor der Abgabe?
+            </span>
+            <div style="display: flex; gap: 0.4rem;" id="duo-confidence-buttons">
+              <button type="button" class="btn btn-secondary active" data-confidence="confident" style="font-size: 0.74rem; padding: 0.25rem 0.65rem; border-color: rgba(48, 209, 88, 0.45); background: rgba(48, 209, 88, 0.14); color: #30D158;">
+                ⚡ 100% Sicher
+              </button>
+              <button type="button" class="btn btn-secondary" data-confidence="unsure" style="font-size: 0.74rem; padding: 0.25rem 0.65rem;">
+                🤔 Unsicher (50%)
+              </button>
+              <button type="button" class="btn btn-secondary" data-confidence="guessed" style="font-size: 0.74rem; padding: 0.25rem 0.65rem;">
+                🎲 Geraten
+              </button>
+            </div>
+          </div>
+
+          <!-- Options Grid (Multiple Choice Cards A, B, C, D) -->
+          <div class="quiz-options-container" id="duo-options-grid">
+            <!-- Dynamically populated via app.js -->
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="duo-feedback-box" class="quiz-feedback-box" role="status" aria-live="polite" aria-atomic="true" style="display: none;"></div>
+
+          <!-- Primary CTA Action -->
+          <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+            <button class="btn btn-primary" id="btn-duo-next" style="display: none; padding: 0.65rem 1.8rem; font-size: 0.95rem;">
+              <span>Nächste Frage</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section D: "Nächste Aufgaben für dich" (Concept Image Match: 3 Action Cards) -->
+        <div class="next-actions-header">Nächste Aufgaben für dich</div>
+        <div class="next-actions-grid">
+          <div class="next-action-card" id="btn-action-continue-learning">
+            <div class="next-action-icon-wrap blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </div>
+            <div>
+              <div class="next-action-title">Weiter lernen</div>
+              <div class="next-action-sub">Fragen aus deinem Fach</div>
+            </div>
+          </div>
+
+          <div class="next-action-card" id="btn-action-weak-topics">
+            <div class="next-action-icon-wrap purple">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <div>
+              <div class="next-action-title">Schwache Themen</div>
+              <div class="next-action-sub">Fehler gezielt wiederholen</div>
+            </div>
+          </div>
+
+          <div class="next-action-card" id="btn-action-exam-simulation">
+            <div class="next-action-icon-wrap teal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+            </div>
+            <div>
+              <div class="next-action-title">Klausur-Simulation</div>
+              <div class="next-action-sub">Mit eigenen Aufgaben üben</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           SCREEN 2: MATERIAL & ÜBUNGEN (Upload & Ingestion Pipeline)
+           ================================================================== -->
+      <div class="content-body" id="tab-import" style="display: none;">
+        <!-- Course Header Card -->
+        <section class="card full-width">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Material & Übungen</h2>
+              <p class="card-subtitle">Ziehe deine Datei hier rein — Semestra prüft und ordnet sie direkt für dich ein.</p>
+              <p id="import-provider-notice" role="status" style="font-size: 0.74rem; color: var(--accent-orange); margin-top: 0.35rem;">KI-Status wird geprüft…</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="guide-material">Geführt hinzufügen</button>
+              <button class="btn btn-secondary" id="btn-toggle-new-course" style="font-size: 0.8rem; padding: 0.4rem 0.85rem;">
+                + Neuer Kurs
+              </button>
+            </div>
+          </div>
+          <div class="import-journey-strip" id="import-journey-strip">
+            <div class="journey-step active" data-jstep="1"><b>1</b> Datei ablegen</div>
+            <div class="journey-step" data-jstep="2"><b>2</b> Text prüfen</div>
+            <div class="journey-step" data-jstep="3"><b>3</b> Konzepte & Fragen</div>
+            <div class="journey-step" data-jstep="4"><b>4</b> Bereit zum Lernen</div>
+          </div>
+
+          <!-- New Course Form (Collapsible) -->
+          <div id="new-course-form-card" style="display: none; background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem;">
+            <h3 style="font-size: 0.92rem; color: var(--text-primary); margin-bottom: 0.75rem;">Neuen Kurs anlegen</h3>
+            <div class="course-fields">
+              <div>
+                <label for="new-course-name" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Kursname *</label>
+                <input type="text" id="new-course-name" placeholder="" class="mic-select" style="width: 100%;" />
+              </div>
+              <div>
+                <label for="new-course-code" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Modulkürzel (optional)</label>
+                <input type="text" id="new-course-code" placeholder="" class="mic-select" style="width: 100%;" />
+              </div>
+              <div>
+                <label for="new-course-prof" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Dozent / Professor</label>
+                <input type="text" id="new-course-prof" placeholder="" class="mic-select" style="width: 100%;" />
+              </div>
+              <div>
+                <label for="new-course-sem" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Semester</label>
+                <input type="text" id="new-course-sem" placeholder="" class="mic-select" style="width: 100%;" />
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+              <button class="btn btn-secondary" id="btn-cancel-new-course" style="font-size: 0.8rem;">Abbrechen</button>
+              <button class="btn btn-primary" id="btn-submit-new-course" style="font-size: 0.8rem;">Kurs speichern</button>
+            </div>
+          </div>
+
+          <!-- Target Course Selection Row -->
+          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 240px;">
+              <label for="import-course-select" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 0.35rem;">Aktiver Zielkurs:</label>
+              <select id="import-course-select" class="mic-select" style="width: 100%; padding: 0.5rem 0.75rem; font-size: 0.88rem;">
+                <option value="">Lade Kurse...</option>
+              </select>
+            </div>
+            <div id="import-course-stats-badge" style="display: flex; gap: 0.5rem; align-items: center; padding-top: 1.15rem;">
+              <span class="signal-tag" id="stat-doc-count">0 Dokumente</span>
+              <span class="signal-tag" id="stat-concept-count">0 Konzepte</span>
+              <span class="signal-tag" id="stat-question-count">0 Fragen</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Segmented Ingestion Mode Switcher -->
+        <div class="segmented-control" id="import-mode-switcher" style="margin-bottom: 1rem;">
+          <button type="button" class="segmented-btn active" id="btn-mode-exercise" data-mode="exercise">
+            <span>Übungsaufgabe</span>
+          </button>
+          <button type="button" class="segmented-btn" id="btn-mode-bbb" data-mode="bbb">
+            <span>Online-Vorlesung</span>
+          </button>
+          <button type="button" class="segmented-btn" id="btn-mode-docs" data-mode="docs">
+            <span>Dokumente</span>
+          </button>
+          <button type="button" class="segmented-btn" id="btn-mode-moodle" data-mode="moodle">
+            <span>🎓 Moodle</span>
+          </button>
+        </div>
+
+        <!-- Universal Live Analysis Progress Card -->
+        <section class="card full-width" id="universal-live-progress-card" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+            <div style="display: flex; align-items: center; gap: 0.65rem;">
+              <div class="pulse-spinner" id="live-progress-spinner" style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent-blue); border-top-color: transparent; animation: spin 0.8s linear infinite;"></div>
+              <div>
+                <h3 id="live-progress-title" style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0;">Analyse läuft...</h3>
+                <div id="live-progress-subtitle" style="font-size: 0.78rem; color: var(--text-secondary);">Daten werden verarbeitet</div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.65rem;">
+              <span class="signal-tag" id="live-progress-timer" style="font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;">
+                <span id="live-progress-timer-display">00:00 s</span>
+              </span>
+              <span class="signal-tag" id="live-progress-percent" style="font-weight: 700; color: var(--accent-blue);">0%</span>
+            </div>
+          </div>
+
+          <div class="quiz-progress-track" style="margin: 0.85rem 0 1.25rem 0;">
+            <div id="live-progress-bar-fill" class="quiz-progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <!-- Apple 5-Step Stepper (Concept Image Match: 1. Hochladen -> 5. Bereit) -->
+          <div class="live-stepper" id="live-progress-stepper-container">
+            <div class="stepper-item" id="step-node-1"><span class="stepper-icon">1</span> <span>Hochladen</span></div>
+            <div class="stepper-item" id="step-node-2"><span class="stepper-icon">2</span> <span>Verarbeiten</span></div>
+            <div class="stepper-item" id="step-node-3"><span class="stepper-icon">3</span> <span>Analysieren</span></div>
+            <div class="stepper-item" id="step-node-4"><span class="stepper-icon">4</span> <span>Strukturieren</span></div>
+            <div class="stepper-item" id="step-node-5"><span class="stepper-icon">5</span> <span>Bereit zum Lernen</span></div>
+          </div>
+
+          <div id="live-progress-detail-text" style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.85rem; text-align: center;">
+            Verbindung hergestellt...
+          </div>
+
+          <div id="live-progress-celebration-box" style="display: none; margin-top: 1.25rem; padding: 1.25rem; background: var(--accent-green-subtle); border: 1px solid var(--accent-green-border); border-radius: 12px; text-align: center;">
+            <div style="font-weight: 700; font-size: 1.15rem; color: var(--accent-green); margin-bottom: 0.25rem;" id="live-celebration-title">
+              Erfolgreich analysiert & gespeichert!
+            </div>
+            <div style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.15rem;" id="live-celebration-details">
+              Dein Kursstoff ist vollständig verarbeitet. Es stehen neue interaktive Prüfungsfragen bereit!
+            </div>
+            <div style="display: flex; gap: 0.65rem; justify-content: center;">
+              <button type="button" class="btn btn-primary" id="btn-live-start-practice" style="padding: 0.6rem 1.6rem; font-weight: 600;">
+                Jetzt im Lernmodus üben
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-live-dismiss">
+                Schließen
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mode 1: Direct Text Exercise Input -->
+        <section class="card full-width" id="section-mode-exercise">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Übungsaufgabe direkt als Text eingeben</h2>
+              <p class="card-subtitle">Kopiere Aufgabenstellungen aus Moodle, Folien oder Übungsblättern hier rein.</p>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 0.5rem;">
+            <div>
+              <label for="exercise-title-input" style="display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.25rem;">
+                Titel der Aufgabe / Übungsblatt:
+              </label>
+              <input type="text" id="exercise-title-input" placeholder="" class="mic-select" style="width: 100%; padding: 0.6rem 0.85rem; font-size: 0.92rem;" />
+            </div>
+
+            <div>
+              <label for="exercise-task-input" style="display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.25rem;">
+                Aufgabenstellung des Professors *:
+              </label>
+              <textarea id="exercise-task-input" rows="4" placeholder="Kopiere hier die Aufgabenstellung deines Professors rein..." style="width: 100%; padding: 0.75rem 0.85rem; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); font-size: 0.9rem; font-family: inherit; line-height: 1.5; outline: none;"></textarea>
+            </div>
+
+            <div>
+              <label for="exercise-solution-input" style="display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.25rem;">
+                Musterlösung / Erwartete Lösungsschritte (optional):
+              </label>
+              <textarea id="exercise-solution-input" rows="2" placeholder="Optional: Rechenweg, Formeln oder Kriterien..." style="width: 100%; padding: 0.6rem 0.85rem; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--border); border-radius: 8px; color: var(--text-secondary); font-size: 0.84rem; font-family: inherit; outline: none;"></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.85rem;">
+              <span style="font-size: 0.78rem; color: var(--text-secondary);" id="exercise-status-hint">
+                Wird analysiert und direkt für „Lernen“ vorbereitet.
+              </span>
+              <button type="button" class="btn btn-primary" id="btn-save-text-exercise" style="padding: 0.55rem 1.4rem;">
+                Übung speichern & Fragen generieren
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mode 2: BigBlueButton Recording Importer -->
+        <section class="card full-width" id="section-mode-bbb" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Online-Vorlesung (BigBlueButton)</h2>
+              <p class="card-subtitle">Audio-Stream extrahieren, Folientexte indizieren & Duplikate verhindern</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; align-items: stretch; flex-wrap: wrap; margin-top: 0.5rem;">
+            <input type="url" id="bbb-url-input" placeholder="" class="mic-select" style="flex: 1; min-width: 280px; padding: 0.6rem 0.85rem; font-size: 0.88rem;" />
+            <button class="btn btn-primary" id="btn-inspect-bbb">Link analysieren</button>
+          </div>
+
+          <div id="bbb-inspect-spinner" style="display: none; margin-top: 0.75rem; color: var(--accent-blue); font-size: 0.84rem;">
+            Metadaten, Audio-Stream und Folien werden vom Server analysiert...
+          </div>
+
+          <!-- Duplicate Warning Callout -->
+          <div id="bbb-duplicate-callout" class="notion-callout callout-warning" style="display: none; margin-top: 1rem;">
+            <div style="flex: 1;">
+              <div style="font-weight: 600; color: var(--text-primary); margin-bottom: 0.2rem;">Bereits analysiert & gespeichert</div>
+              <div id="bbb-duplicate-text" style="color: var(--text-secondary); font-size: 0.82rem;">Diese Vorlesung wurde bereits erfasst.</div>
+              <div style="display: flex; gap: 0.5rem; margin-top: 0.65rem;">
+                <button type="button" class="btn btn-primary" id="btn-bbb-go-to-course" style="font-size: 0.78rem; padding: 0.35rem 0.8rem;">Zum Kurs wechseln</button>
+                <button type="button" class="btn btn-secondary" id="btn-bbb-force-reimport" style="font-size: 0.78rem; padding: 0.35rem 0.8rem;">Trotzdem neu analysieren</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BBB Inspection Result -->
+          <div id="bbb-inspection-result" style="display: none; margin-top: 1rem; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.85rem;">
+              <div>
+                <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--accent-blue); font-weight: 600;">Gefundene Vorlesung</div>
+                <div id="bbb-res-title" style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin-top: 0.15rem;">--</div>
+                <div id="bbb-res-prof" style="font-size: 0.8rem; color: var(--text-secondary);">--</div>
+              </div>
+              <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                <span class="signal-tag" id="bbb-res-duration">00:00:00</span>
+                <span class="signal-tag" id="bbb-res-slides">0 Folien</span>
+                <span class="signal-tag" id="bbb-res-audio">Vorbis 48kHz</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 0.85rem; margin-bottom: 0.85rem;">
+              <div>
+                <label for="bbb-duration-select" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Dauer:</label>
+                <select id="bbb-duration-select" class="mic-select">
+                  <option value="0">Vollständige Vorlesung</option>
+                  <option value="900">Kompaktauszug (15 Min)</option>
+                  <option value="180">Schnell-Vorschau (3 Min)</option>
+                </select>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.85rem; padding-top: 1rem;">
+                <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--text-primary); cursor: pointer;">
+                  <input type="checkbox" id="bbb-check-audio" checked />
+                  <span>Audio extrahieren</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--text-primary); cursor: pointer;">
+                  <input type="checkbox" id="bbb-check-slides" checked />
+                  <span>Folientexte anlegen</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.85rem;">
+              <div id="bbb-import-status-text" style="font-size: 0.8rem; color: var(--text-secondary);">Bereit zum Importieren.</div>
+              <button class="btn btn-primary" id="btn-start-bbb-import">Audio & Folien importieren</button>
+            </div>
+
+            <div id="bbb-import-progress-box" style="display: none; margin-top: 0.75rem; padding: 0.65rem 0.85rem; background: var(--accent-blue-subtle); border-radius: 6px; font-size: 0.82rem; color: var(--accent-blue);">
+              <span id="bbb-import-progress-msg">Audio wird gestreamt und extrahiert...</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mode 3: Document Upload (Concept Image Match: Apple Drag & Drop Zone) -->
+        <section class="card full-width" id="section-mode-docs" style="display: none;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Folien & Dokumente</h2>
+              <p class="card-subtitle">Vorlesungsfolien (PDF), Mitschriften (TXT / MD) oder Transkripte (JSON)</p>
+            </div>
+          </div>
+
+          <div class="dropzone-apple" id="import-drop-zone" role="button" tabindex="0" aria-label="Dateien für den gewählten Kurs auswählen">
+            <div class="dropzone-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m8 17 4 4 4-4"/></svg>
+            </div>
+            <div class="dropzone-title">Dateien hierher ziehen</div>
+            <div class="dropzone-subtitle">oder klicken um Dateien hochzuladen</div>
+            <span class="signal-tag" style="margin-top: 0.35rem;">PDF, TXT, Markdown oder JSON</span>
+            <input type="file" id="import-file-input" multiple accept=".pdf,.txt,.md,.json" style="display: none;" />
+          </div>
+
+          <div id="import-upload-spinner" role="status" aria-live="polite" style="display: none; margin-top: 0.75rem; text-align: center; color: var(--accent-blue); font-size: 0.82rem;">
+            Dateien werden verarbeitet und hochgeladen...
+          </div>
+
+          <div style="margin-top: 1rem; display: flex; justify-content: flex-end; align-items: center; gap: 0.75rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+            <button class="btn btn-primary" id="btn-trigger-import-job" disabled>
+              Kurs analysieren & Fragen generieren
+            </button>
+          </div>
+        </section>
+
+        <!-- Mode 4: Moodle Campus Sync -->
+        <section class="card full-width" id="section-mode-moodle" style="display: none;">
+          <div class="card-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.65rem;">
+                <h2 class="card-title">Moodle-Sync</h2>
+                <span class="signal-tag" id="moodle-header-status-badge" style="background: rgba(255, 69, 58, 0.12); color: var(--accent-red); border-color: rgba(255, 69, 58, 0.3);">Nicht verbunden</span>
+              </div>
+              <p class="card-subtitle">Synchronisiere Vorlesungsfolien und Aufzeichnungen deiner Hochschule.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <button type="button" class="btn btn-secondary" id="btn-moodle-refresh-status" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+                Status prüfen
+              </button>
+            </div>
+          </div>
+
+          <!-- Disconnected Form View -->
+          <div id="moodle-disconnected-card" style="margin-top: 1rem;">
+            <div style="background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(41, 151, 255, 0.12); border: 1px solid rgba(41, 151, 255, 0.25); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+                  🎓
+                </div>
+                <div>
+                  <h3>Moodle-Account verbinden</h3>
+                  <label for="campus-moodle">Moodle-Adresse</label>
+                  <input id="campus-moodle" type="url" class="mic-select" placeholder="https://moodle.example.org">
+                  <div style="font-size: 0.78rem; color: var(--text-secondary);">Moodle Web-Service Token oder Browser SSO-Cookie</div>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                <!-- Option 1: Mobile Web Service Token -->
+                <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 1rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <strong style="font-size: 0.85rem; color: var(--text-primary);">1. Web-Service Token</strong>
+                    <span class="signal-tag" style="background: var(--accent-green-subtle); color: var(--accent-green);">Empfohlen</span>
+                  </div>
+                  <div style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 0.75rem; line-height: 1.4;">
+                    Dauerhafter und sicherer API-Zugriff auf deine eingeschriebenen Fächer & Folien.
+                  </div>
+                  <label for="moodle-token-input" style="display: block; font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Moodle Token (wstoken):</label>
+                  <input type="password" id="moodle-token-input" placeholder="" class="mic-select" style="width: 100%; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; padding: 0.5rem 0.7rem;" />
+                  <div style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.45rem;">
+                    In Moodle: <em>Profil ➔ Einstellungen ➔ Sicherheitsschlüssel ➔ Moodle Mobile</em>
+                  </div>
+                </div>
+
+                <!-- Option 2: Browser Session Cookie -->
+                <div style="background: var(--bg-surface-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 1rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <strong style="font-size: 0.85rem; color: var(--text-primary);">2. MoodleSession Cookie</strong>
+                    <span class="signal-tag">Browser SSO</span>
+                  </div>
+                  <div style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 0.75rem; line-height: 1.4;">
+                    Einfache Alternative über Entwicklertools deines Browsers (F12 ➔ Application/Storage ➔ Cookies).
+                  </div>
+                  <label for="moodle-cookie-input" style="display: block; font-size: 0.74rem; color: var(--text-secondary); margin-bottom: 0.25rem;">MoodleSession Cookie-Wert:</label>
+                  <input type="password" id="moodle-cookie-input" placeholder="" class="mic-select" style="width: 100%; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; padding: 0.5rem 0.7rem;" />
+                  <div style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.45rem;">
+                    Wert des Cookies mit dem Namen <code>MoodleSession</code>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Helper Callout -->
+              <div class="notion-callout" style="background: rgba(41, 151, 255, 0.08); border: 1px solid rgba(41, 151, 255, 0.2); padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1.15rem; font-size: 0.78rem; color: var(--text-secondary);">
+                <strong style="color: var(--accent-blue);">💡 So holst du dir dein Token in 30 Sekunden:</strong><br />
+                1. Melde dich auf der Moodle-Seite deiner Hochschule an.<br />
+                2. Klicke oben rechts auf dein Profilbild ➔ <em>Einstellungen</em> ➔ <em>Sicherheitsschlüssel</em>.<br />
+                3. Kopiere den Schlüssel für den Dienst <strong>„Offizieller Web-Service für mobile App“</strong> und füge ihn oben ein.
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 1rem;">
+                <div id="moodle-connect-feedback" style="font-size: 0.82rem; color: var(--accent-red); display: none;"></div>
+                <button type="button" class="btn btn-primary" id="btn-moodle-connect" style="margin-left: auto; padding: 0.55rem 1.4rem;">
+                  Mit Moodle verbinden
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connected View -->
+          <div id="moodle-connected-card" style="display: none; margin-top: 1rem;">
+            <!-- Profile Banner -->
+            <div style="background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
+              <div style="display: flex; align-items: center; gap: 0.85rem;">
+                <div id="moodle-user-avatar" style="width: 44px; height: 44px; border-radius: 50%; background: var(--accent-blue-subtle); border: 2px solid var(--accent-blue); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--accent-blue); font-size: 1.05rem;">
+                  OT
+                </div>
+                <div>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <h3 id="moodle-user-fullname" style="font-size: 1rem; font-weight: 600; color: var(--text-primary); margin: 0;"></h3>
+                    <span class="signal-tag" style="background: var(--accent-green-subtle); color: var(--accent-green); border-color: var(--accent-green-border); font-size: 0.7rem;">Aktiv</span>
+                  </div>
+                  <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.15rem;">
+                    <span id="moodle-server-url"></span> · Letzter Sync: <span id="moodle-last-sync-time">Gerade eben</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 0.5rem; align-items: center;">
+                <button type="button" class="btn btn-primary" id="btn-moodle-sync" style="font-size: 0.82rem; padding: 0.45rem 1rem;">
+                  <span id="moodle-sync-spinner" style="display: none; width: 12px; height: 12px; border: 2px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 0.4rem; vertical-align: middle;"></span>
+                  <span>Kurse jetzt synchronisieren</span>
+                </button>
+                <button type="button" class="btn btn-secondary" id="btn-moodle-disconnect" style="font-size: 0.82rem; padding: 0.45rem 0.85rem; color: var(--accent-red);">
+                  Trennen
+                </button>
+              </div>
+            </div>
+
+            <!-- Sync Stats Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem;">
+              <div class="gamify-metric-card" style="padding: 0.85rem;">
+                <span class="gamify-metric-value" id="moodle-stat-courses-count" style="font-size: 1.4rem;">0</span>
+                <span class="gamify-metric-label">Eingeschriebene Kurse</span>
+              </div>
+              <div class="gamify-metric-card" style="padding: 0.85rem;">
+                <span class="gamify-metric-value" id="moodle-stat-files-count" style="font-size: 1.4rem; color: var(--accent-blue);">0</span>
+                <span class="gamify-metric-label">Gefundene Folien & PDFs</span>
+              </div>
+              <div class="gamify-metric-card" style="padding: 0.85rem;">
+                <span class="gamify-metric-value" id="moodle-stat-bbb-count" style="font-size: 1.4rem; color: var(--accent-purple);">0</span>
+                <span class="gamify-metric-label">BigBlueButton Vorlesungen</span>
+              </div>
+            </div>
+
+            <!-- Moodle Courses & Materials Section -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <div>
+                <h3 style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary); margin: 0;">Deine Moodle-Kurse & Materialien</h3>
+                <span style="font-size: 0.76rem; color: var(--text-secondary);">Wähle Folien aus, um sie mit einem Klick in den entsprechenden KI-Kurs zu importieren.</span>
+              </div>
+            </div>
+
+            <!-- Container for Moodle Course Cards -->
+            <div id="moodle-courses-container" style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="text-align: center; padding: 2rem; color: var(--text-secondary); font-size: 0.84rem; background: rgba(0,0,0,0.15); border-radius: 8px;">
+                Klicke auf „Kurse jetzt synchronisieren“, um deine Vorlesungen und Materialien aus Moodle abzurufen.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Course Materials & Generated Questions 2-Column Grid -->
+        <section class="card full-width" id="section-course-materials-and-questions">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Kursmaterialien & Prüfungsfragen</h2>
+              <p class="card-subtitle">Synchronisierte Vorlesungsfolien und die daraus generierten Prüfungsaufgaben.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button type="button" class="btn btn-secondary" id="btn-refresh-course-materials" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+                Aktualisieren
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-quick-practice-course" style="font-size: 0.78rem; padding: 0.35rem 0.95rem;">
+                Im Lernmodus üben
+              </button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
+                <span style="font-size: 0.86rem; font-weight: 600; color: var(--text-primary);">Vorlesungsfolien & Dokumente</span>
+                <span class="signal-tag" id="badge-doc-count">0 Dateien</span>
+              </div>
+              <div id="import-documents-container" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 380px; overflow-y: auto;">
+                <div style="font-size: 0.8rem; color: var(--text-secondary); font-style: italic;">Dokumente werden geladen...</div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem;">
+                <span style="font-size: 0.86rem; font-weight: 600; color: var(--text-primary);">Prüfungsfragen & Übungsaufgaben</span>
+                <span class="signal-tag" id="badge-question-count">0 Fragen</span>
+              </div>
+              <div id="course-questions-container" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 380px; overflow-y: auto;">
+                <div style="font-size: 0.8rem; color: var(--text-secondary); font-style: italic;">Fragen werden geladen...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hidden Import Job Live Card Elements for app.js -->
+        <div id="import-job-card" style="display: none;">
+          <span id="job-status-badge">PENDING</span>
+          <span id="job-phase-badge">STARTING</span>
+          <div id="job-progress"><div id="job-progress-bar"></div></div>
+          <div id="job-phases-stepper"></div>
+          <div id="job-stat-docs">0</div>
+          <div id="job-stat-chunks">0</div>
+          <div id="job-stat-concepts">0</div>
+          <div id="job-stat-questions">0</div>
+          <div id="job-stat-aicalls">0</div>
+          <div id="job-error-box"></div>
+        </div>
+
+        <div id="import-summary-card" style="display: none;">
+          <button id="btn-go-to-practice"></button>
+          <div id="import-quality-verdict-box">
+            <div id="quality-verdict-badge"></div>
+            <div id="quality-verdict-recommendation"></div>
+            <div id="quality-stat-coverage"></div>
+            <div id="quality-stat-score"></div>
+          </div>
+          <div id="import-quality-warnings-box"></div>
+          <div id="import-summary-concepts"></div>
+          <div id="import-summary-questions"></div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           SCREEN 3: KURS-BIBLIOTHEK (Apple Notes Master-Detail)
+           ================================================================== -->
+      <div class="content-body" id="tab-vault" style="display: none;">
+        <section class="card full-width" style="margin-bottom: 0.75rem;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Bibliothek & Wissensgraph</h2>
+              <p class="card-subtitle">Alle Notizen, Verbindungen und Module an einem Ort.</p>
+            </div>
+            <div style="display: flex; gap: 0.65rem; align-items: center;">
+              <!-- View Switcher: Notizen vs. Modul-Karten vs. Wissensgraph -->
+              <div class="segmented-control" id="vault-mode-switch">
+                <button type="button" class="segmented-btn active" id="btn-vault-mode-notes">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+                  Notizen
+                </button>
+                <button type="button" class="segmented-btn" id="btn-vault-mode-modules">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                  Modul-Karten
+                </button>
+                <button type="button" class="segmented-btn" id="btn-vault-mode-graph">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                  Wissensgraph
+                </button>
+              </div>
+
+              <button class="btn btn-secondary" id="btn-vault-resync" style="padding: 0.35rem 0.65rem; font-size: 0.76rem;" title="Markdown-Vault und Wikilinks neu synchronisieren">
+                ↻ Sync
+              </button>
+              <span class="signal-tag" id="vault-sync-status">Obsidian Vault Aktiv</span>
+            </div>
+          </div>
+
+          <div class="notion-callout vault-intro-card" style="margin-top: 0.5rem;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-blue); flex-shrink: 0;"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-weight: 600; color: var(--text-primary);" id="vault-banner-title">Deine Wissens-Bibliothek — kurz erklärt</div>
+              <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.2rem;">
+                Unter <strong>Notizen</strong> liest du Mitschriften, unter <strong>Modul-Karten</strong> siehst du deine Fächer und unter <strong>Wissensgraph</strong> wie Themen zusammenhängen.
+              </div>
+              <details class="vault-path-details" style="font-size: 0.76rem; color: var(--text-secondary); margin-top: 0.3rem;" id="vault-banner-desc">
+                <summary style="cursor: pointer;">Speicherort anzeigen</summary>
+                <div style="margin-top: 0.2rem;">Isoliert gespeichert unter <code id="vault-path-label" style="font-family: 'JetBrains Mono', monospace; color: var(--accent-blue);">.desktop-data/university_library</code>.</div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW A: Master-Detail 2-Panel Layout (Apple Notes Style) -->
+        <div class="vault-master-detail" id="vault-notes-container">
+          <!-- Left Panel: Search & Notes List -->
+          <div class="vault-list-panel">
+            <div style="display: flex; gap: 0.4rem; margin-bottom: 0.65rem;">
+              <input type="text" id="vault-search-input" placeholder="In allen Notizen suchen..." class="mic-select" style="flex: 1; padding: 0.45rem 0.65rem; font-size: 0.82rem;" />
+              <button class="btn btn-primary" id="btn-vault-new-note" style="padding: 0.45rem 0.65rem; font-size: 0.78rem;">+ Neu</button>
+            </div>
+
+            <div class="vault-filter-row" id="vault-category-filters">
+              <button class="btn btn-secondary active" data-vault-filter="ALL">Alle (<span id="count-all">0</span>)</button>
+              <button class="btn btn-secondary" data-vault-filter="KONZEPT">Konzepte (<span id="count-concepts">0</span>)</button>
+              <button class="btn btn-secondary" data-vault-filter="VORLESUNG">Vorlesungen (<span id="count-lecs">0</span>)</button>
+              <button class="btn btn-secondary" data-vault-filter="KLAUSUR">Klausuren (<span id="count-exams">0</span>)</button>
+              <button class="btn btn-secondary" data-vault-filter="UEBERSICHT">Übersichten (<span id="count-overviews">0</span>)</button>
+              <button class="btn btn-secondary" data-vault-filter="SPO">SPO (<span id="count-spo">0</span>)</button>
+            </div>
+
+            <div id="vault-notes-list" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.35rem;">
+              <!-- Dynamically populated via app.js -->
+            </div>
+          </div>
+
+          <!-- Right Panel: Markdown Note Reader & Zettelkasten Inspector -->
+          <div class="vault-viewer-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.65rem; margin-bottom: 1rem;">
+              <div>
+                <h3 id="vault-viewer-title" style="margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--text-primary);">Notizen-Vorschau</h3>
+                <span id="vault-viewer-path" style="font-size: 0.74rem; font-family: 'JetBrains Mono', monospace; color: var(--text-secondary);">Keine Notiz ausgewählt</span>
+              </div>
+              <div style="display: flex; gap: 0.45rem;">
+                <button class="btn btn-secondary" id="btn-copy-vault-note" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">Kopieren</button>
+                <button class="btn btn-secondary" id="btn-export-obsidian" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;">In Obsidian öffnen</button>
+              </div>
+            </div>
+
+            <!-- Formatted Markdown Note Body -->
+            <div id="vault-rendered-viewer" class="vault-rendered-note" style="flex: 1; overflow-y: auto; line-height: 1.65; padding-right: 0.5rem;">
+              <p style="color: var(--text-secondary);">Wähle links eine Notiz aus…</p>
+            </div>
+            <pre id="vault-note-viewer" style="display: none;"></pre>
+
+            <!-- Zettelkasten-Inspektor: Backlinks & Fachübergreifende Vernetzung -->
+            <div id="vault-zettelkasten-inspector" class="zettelkasten-inspector" style="display: none;">
+              <!-- Dynamically populated via app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW B: Cross-Subject Knowledge Graph Workspace -->
+        <div id="vault-graph-container" style="display: none; flex-direction: column; gap: 0.75rem;">
+          <!-- Graph Filters & Controls Bar -->
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; background: var(--surface); padding: 0.65rem 0.85rem; border-radius: 10px; border: 1px solid var(--border);">
+            <!-- Course Filter Chips -->
+            <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;" id="graph-course-filters">
+              <button class="btn btn-secondary active" data-graph-course="ALL" style="font-size: 0.76rem; padding: 0.3rem 0.65rem;">Alle Fächer</button>
+            </div>
+
+            <!-- Toggle Cross-Subject Only -->
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <button class="btn btn-secondary" id="btn-toggle-cross-subject-only" style="font-size: 0.76rem; padding: 0.3rem 0.75rem;">
+                ⚡ Nur fachübergreifende Brücken
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Graph Workspace: Canvas + Side Inspector -->
+          <div class="graph-workspace">
+            <div class="graph-canvas-container">
+              <!-- HUD Metrics Overlay -->
+              <div class="graph-hud">
+                <div class="graph-hud-chip">
+                  <span>🌐 Knoten:</span>
+                  <strong id="graph-stat-nodes">–</strong>
+                </div>
+                <div class="graph-hud-chip">
+                  <span>🔗 Verbindungen:</span>
+                  <strong id="graph-stat-edges">–</strong>
+                </div>
+                <div class="graph-hud-chip" style="border-color: rgba(48, 209, 88, 0.3);">
+                  <span style="color: var(--accent-green);">⚡ Brücken:</span>
+                  <strong id="graph-stat-cross" style="color: var(--accent-green);">–</strong>
+                </div>
+                <div class="graph-hud-chip">
+                  <span>📈 Dichte:</span>
+                  <strong id="graph-stat-density">–</strong>
+                </div>
+              </div>
+
+              <!-- Interactive HTML5 Canvas -->
+              <canvas id="knowledge-graph-canvas" width="800" height="580" style="width: 100%; height: 580px; display: block;"></canvas>
+
+              <!-- Zoom & Simulation Controls -->
+              <div class="graph-controls">
+                <button type="button" class="graph-control-btn" id="btn-graph-zoom-in" title="Vergrößern">+</button>
+                <button type="button" class="graph-control-btn" id="btn-graph-zoom-out" title="Verkleinern">−</button>
+                <button type="button" class="graph-control-btn" id="btn-graph-reset" title="Ansicht zentrieren">⟲</button>
+              </div>
+            </div>
+
+            <!-- Side Inspector Drawer for Selected Node -->
+            <div class="graph-side-panel" id="graph-side-inspector">
+              <div class="graph-side-empty" id="graph-side-empty">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--text-secondary); margin-bottom: 0.5rem;"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <strong style="color: var(--text-primary); font-size: 0.88rem; margin-bottom: 0.25rem;">Wissensgraph interaktiv</strong>
+                Klicke auf einen Knoten im Graphen, um Details, Formeln, Prüfungsrelevanz und fachübergreifende Querverbindungen einzusehen.
+              </div>
+
+              <div id="graph-node-content" style="display: none; flex-direction: column; gap: 0.75rem;">
+                <div class="graph-side-node-header">
+                  <span class="graph-course-badge" id="side-node-course-badge" style="background: rgba(41, 151, 255, 0.15); color: #2997FF;">Fach</span>
+                  <h3 id="side-node-title" style="margin: 0.2rem 0; font-size: 1.05rem; font-weight: 700; color: #fff;">Titel</h3>
+                  <div style="font-size: 0.74rem; color: var(--text-secondary);" id="side-node-relevance">Prüfungsrelevanz: 95%</div>
+                </div>
+
+                <div>
+                  <div class="zettelkasten-section-title">📖 Zusammenfassung</div>
+                  <p id="side-node-summary" style="font-size: 0.82rem; color: var(--text-primary); line-height: 1.55; margin: 0;"></p>
+                </div>
+
+                <div id="side-node-cross-container" style="display: none;">
+                  <div class="zettelkasten-section-title" style="color: var(--accent-green);">⚡ Fachübergreifende Synergie</div>
+                  <div id="side-node-cross-content" style="display: flex; flex-direction: column; gap: 0.4rem;"></div>
+                </div>
+
+                <div id="side-node-connected-container">
+                  <div class="zettelkasten-section-title">🔗 Verknüpfte Themen</div>
+                  <div class="zettelkasten-pills-row" id="side-node-connected-pills"></div>
+                </div>
+
+                <button class="btn btn-primary" id="btn-side-open-note" style="margin-top: 0.5rem; font-size: 0.82rem; padding: 0.45rem 0.85rem;">
+                  📄 In Notiz-Bibliothek öffnen
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW C: Module Cards Grid with Sequential Lecture Steppers -->
+        <div id="vault-modules-container" style="display: none; flex-direction: column; gap: 1rem;">
+          <!-- Controls & Search Bar for Modules -->
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; background: var(--bg-surface); padding: 0.75rem 1rem; border-radius: var(--radius-card); border: 1px solid var(--border);">
+            <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;" id="vault-modules-course-filters">
+              <button class="btn btn-secondary active" data-mod-course="ALL" style="font-size: 0.76rem; padding: 0.3rem 0.7rem;">Alle Module</button>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <input type="text" id="vault-modules-search" placeholder="Vorlesung oder Thema suchen..." class="mic-select" style="font-size: 0.78rem; padding: 0.35rem 0.75rem; width: 230px;" />
+            </div>
+          </div>
+
+          <!-- Dynamic Grid of Module Cards -->
+          <div class="vault-modules-grid" id="vault-modules-cards-grid">
+            <!-- Dynamically populated via app.js -->
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ==================================================================
+           SCREEN 4: MEINE FÄCHER & KLAUSUREN (Apple Health Grid)
+           ================================================================== -->
+      <div class="content-body" id="tab-courses" style="display: none;">
+        <section class="card full-width">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Meine Fächer</h2>
+              <p class="card-subtitle">Lernstand, Abdeckung und nächster Schritt auf einen Blick.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <div class="segmented-control">
+                <button type="button" class="segmented-btn active" id="btn-courses-view-grid">Kachelansicht</button>
+                <button type="button" class="segmented-btn" id="btn-courses-view-list">Listenansicht</button>
+              </div>
+              <button class="btn btn-primary" id="btn-add-course-top" style="font-size: 0.8rem; padding: 0.4rem 0.85rem;">
+                + Fach hinzufügen
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Courses Container (app.js wires into #tab-courses .card > div:last-child) -->
+          <div class="courses-grid-view" style="margin-top: 1rem;">
+            <div>Fächer werden geladen…</div>
+          </div>
+        </section>
+      </div>
+
+
+      <!-- ==================================================================
+           SCREEN 8: PREDICTIVE KLAUSUR-GHOSTWRITER (Dozenten-DNA Probeklausuren)
+           ================================================================== -->
+      <div class="content-body" id="tab-ghostwriter" style="display: none;">
+        <!-- Sticky Exam Timer Banner (Shown during interactive simulation) -->
+        <div id="ghostwriter-timer-bar" style="display: none; position: sticky; top: 0; z-index: 50; background: white; backdrop-filter: blur(10px); border: 1px solid var(--accent-orange-border); border-radius: 10px; padding: 0.75rem 1.25rem; margin-bottom: 1rem; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="pulse-dot" style="background: var(--accent-orange);"></span>
+            <div>
+              <strong style="color: var(--text-primary); font-size: 0.9rem;">Probeklausur läuft</strong>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">Zugelassene Hilfsmittel einhalten · Keine Musterlösung einsehen</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.65rem;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 1.25rem; font-weight: 700; color: var(--accent-orange);" id="ghostwriter-countdown-display">90:00</div>
+            <button type="button" class="btn btn-secondary" id="btn-toggle-ghostwriter-scratchpad" style="font-size: 0.8rem; padding: 0.45rem 0.85rem;" title="Digitalen Schmierzettel ein-/ausblenden">
+              📝 Schmierzettel
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-ghostwriter-submit-exam" style="font-size: 0.8rem; padding: 0.45rem 1rem;">
+              Klausur abgeben & benoten
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Digital Scratchpad (Schmierzettel & Formula Draft) -->
+        <div id="ghostwriter-scratchpad-drawer" style="display: none; background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 12px; padding: 1rem; margin-bottom: 1.25rem; box-shadow: var(--shadow-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="font-size: 1.1rem;">📝</span>
+              <strong style="font-size: 0.88rem; color: var(--text-primary);">Digitaler Klausur-Schmierzettel & Formel-Draft</strong>
+              <span style="font-size: 0.72rem; color: var(--text-tertiary);">(Wird sekündlich automatisch im Browser gesichert)</span>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-close-scratchpad" style="padding: 0.2rem 0.5rem; font-size: 0.8rem;">✕ Minimieren</button>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr; gap: 0.85rem;">
+            <textarea id="ghostwriter-scratchpad-textarea" placeholder="Hier Rechenwege skizzieren, Zwischenergebnisse notieren oder Formeln einsetzen... (bleibt auch beim Tab-Wechsel erhalten)" style="width: 100%; min-height: 120px; background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; padding: 0.65rem; resize: vertical;"></textarea>
+                      </div>
+        </div>
+
+
+        <section class="card full-width" style="margin-bottom: 1rem;">
+          <div class="card-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <h2 class="card-title">Probeklausuren</h2>
+              </div>
+              <p class="card-subtitle">Wähle einen Modus und übe Schritt für Schritt.</p>
+            </div>
+            <!-- Course Selector Pills -->
+            <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;" id="ghostwriter-course-filters">
+            </div>
+          </div>
+        </section>
+
+        <!-- Persistent Exam Submissions History & Grade Trend -->
+        <section class="card full-width" id="ghostwriter-history-card" style="display: none; margin-bottom: 1rem; padding: 0.9rem 1.25rem; background: rgba(48, 209, 88, 0.04); border-color: rgba(48, 209, 88, 0.25);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+            <strong style="font-size: 0.86rem; color: var(--text-primary);">Deine bisherigen Probeklausuren</strong>
+            <span style="font-size: 0.74rem; color: var(--accent-green); font-weight: 600;" id="ghostwriter-history-summary">Geladen</span>
+          </div>
+          <div id="ghostwriter-history-list" style="display: flex; gap: 0.65rem; overflow-x: auto; padding-bottom: 0.25rem;"></div>
+        </section>
+
+        <!-- Active Exam Header Hero Card -->
+        <section class="card full-width" id="ghostwriter-exam-hero" style="margin-bottom: 1.25rem;">
+          <!-- Dynamically populated via app.js -->
+        </section>
+
+        <!-- Exam Paper Content (Tasks 1..N) -->
+        <div id="ghostwriter-tasks-container" style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           SCREEN 9: SYNERGIE-RADAR (Cross-Subject Arbitrage Engine)
+           ================================================================== -->
+      <div class="content-body" id="tab-synergy" style="display: none;">
+        <section class="card full-width" style="margin-bottom: 1rem;">
+          <div class="card-header">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                <h2 class="card-title">Fächer verbinden</h2>
+              </div>
+              <p class="card-subtitle">Entdecke gemeinsame Begriffe aus deinen Fächern und übe sie im Wechsel.</p>
+            </div>
+          </div>
+
+        </section>
+        <!-- 4 Synergy Hubs Grid -->
+        <div id="synergy-hubs-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 1.25rem;">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </div>
+
+
+      <!-- ==================================================================
+           SCREEN 5: LIVE-AUFNAHME (macOS Voice Memos Style)
+           ================================================================== -->
+      <div class="content-body" id="tab-record" style="display: none;">
+        <!-- Rechtlicher Hinweis / Einwilligungs-Disclaimer -->
+        <section class="record-disclaimer-card" role="note" aria-label="Rechtlicher Hinweis zur Aufnahme">
+          <div class="record-disclaimer-body">
+            <strong>⚖️ Rechtlicher Hinweis:</strong>
+            <span>Vorlesungen und Gespräche dürfen nur mit ausdrücklicher Einwilligung der Dozentin bzw. des Dozenten (und ggf. der Hochschule) aufgenommen werden. Die Aufnahme bleibt lokal auf deinem Gerät.</span>
+          </div>
+          <label class="record-consent-label">
+            <input type="checkbox" id="record-consent-checkbox" />
+            <span>Einwilligung liegt vor</span>
+          </label>
+        </section>
+
+        <!-- Voice Memos Hero Card (Concept Image Match: 05 Live-Aufnahme) -->
+        <section class="recording-hero-apple">
+          <div class="recording-hero-top">
+            <div>
+              <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05em;">Vorlesung / Fach:</span>
+              <input type="text" id="lecture-title-input" aria-label="Vorlesungstitel" placeholder="Vorlesungstitel eingeben..." class="mic-select" style="font-size: 1.1rem; font-weight: 600; width: 100%; max-width: 380px; margin-top: 0.25rem; display: block;" />
+              <div id="record-course-selector" style="display: flex; gap: 0.35rem; margin-top: 0.4rem; flex-wrap: wrap;"></div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; justify-content: flex-end;">
+              <div class="segmented-control" id="record-mode-control" role="group" aria-label="Aufnahmemodus">
+                <button type="button" class="segmented-btn active" data-record-mode="lecture">Vorlesung</button>
+                <button type="button" class="segmented-btn" data-record-mode="note">Kurznotiz</button>
+                <button type="button" class="segmented-btn" data-record-mode="memo">Sprachmemo</button>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <span class="pulse-dot" id="pulse-indicator"></span>
+                <span class="status-badge" id="recording-badge">BEREIT</span>
+              </div>
+              <span class="signal-tag" id="live-stt-badge">Whisper Live-STT</span>
+            </div>
+          </div>
+
+          <!-- Studio Clock -->
+          <div class="recording-timer-large" id="recording-timer">00:00:00</div>
+
+          <!-- Live Audio Visualizer Card -->
+          <div class="waveform-panel">
+            <div class="waveform-toolbar">
+              <div class="segmented-control" id="viz-mode-control" role="group" aria-label="Diagrammansicht">
+                <button type="button" class="segmented-btn active" data-viz-mode="wave">Wellenform</button>
+                <button type="button" class="segmented-btn" data-viz-mode="bars">Spektrum</button>
+                <button type="button" class="segmented-btn" data-viz-mode="level">Pegel</button>
+              </div>
+              <div class="waveform-toolbar-right">
+                <span class="viz-demo-pill" id="viz-demo-badge" hidden>Demo-Vorschau</span>
+                <button type="button" class="btn btn-secondary" id="btn-viz-demo" style="font-size: 0.74rem; padding: 0.25rem 0.65rem;">Demo-Vorschau</button>
+              </div>
+            </div>
+            <canvas id="recording-waveform-canvas" class="waveform-canvas" aria-label="Live-Audiovisualisierung"></canvas>
+            <div class="recording-meter-track" style="margin: 0.45rem 0 0.35rem 0;">
+              <div id="audio-level-bar" class="recording-meter-fill"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-secondary);">
+              <span>Audiopegel</span>
+              <span id="audio-level-text">Inaktiv</span>
+            </div>
+          </div>
+
+          <!-- Apple Action Buttons -->
+          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-record" id="btn-start-record">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+              <span>Aufnahme starten</span>
+            </button>
+            <button class="btn btn-stop" id="btn-pause-record" disabled>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect width="4" height="16" x="6" y="4" rx="1"/><rect width="4" height="16" x="14" y="4" rx="1"/></svg>
+              <span>Pause</span>
+            </button>
+            <button class="btn btn-stop" id="btn-stop-record" disabled>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+              <span>Aufnahme beenden & Notizen generieren</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Split Feeds: Live-Transkription & Professor Memory -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+          <!-- Left: Live Transcription -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Live-Transkription (Echtzeit)</h2>
+              <span id="chunk-stat" style="font-size: 0.74rem; color: var(--text-secondary);">0 Sätze erfasst</span>
+            </div>
+            <div class="transcript-box" id="transcript-feed">
+              <div class="transcript-entry" style="color: var(--text-secondary); font-style: italic;">
+                Klicke auf „Aufnahme starten“, um die Live-Transkription zu beginnen...
+              </div>
+            </div>
+            <div id="live-interim-box" style="margin-top: 0.5rem; padding: 0.5rem 0.75rem; background: var(--accent-blue-subtle); border-left: 3px solid var(--accent-blue); border-radius: 4px; font-size: 0.82rem; color: var(--accent-blue); display: none;">
+              <span style="opacity: 0.7; font-size: 0.7rem;">LIVE: </span><span id="live-interim-text">...</span>
+            </div>
+          </section>
+
+          <!-- Right: Professor Memory (Prüfungshinweise) -->
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Professor Memory</h2>
+              <span class="signal-tag must-know">Prüfungsrelevant</span>
+            </div>
+            <div class="transcript-box" id="signals-feed">
+              <div style="color: var(--text-secondary); font-style: italic;">
+                Prüfungssignale („Das kommt in der Klausur vor!“) erscheinen hier automatisch...
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Markdown Second Brain Preview -->
+        <section class="card full-width">
+          <div class="card-header">
+            <h2 class="card-title">Generiertes Markdown (Second Brain)</h2>
+            <div style="display: flex; gap: 0.45rem;">
+              <button class="btn btn-secondary" id="btn-copy-markdown" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">Kopieren</button>
+              <button class="btn btn-secondary" id="btn-download-markdown" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">.md Datei</button>
+              <button class="btn btn-secondary" id="btn-download-audio" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;" disabled>Audio sichern</button>
+            </div>
+          </div>
+          <div class="transcript-box" id="markdown-preview" style="max-height: 220px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;">
+# Noch keine Vorlesung aufgenommen.
+Das Markdown mit YAML-Frontmatter und Klausurhinweisen wird nach Aufnahmeende generiert.
+          </div>
+        </section>
+
+        <!-- Hidden input for file/audio upload -->
+        <input type="file" id="input-audio-upload" style="display: none;" accept="audio/*" />
+        <input type="file" id="input-pdf-upload" style="display: none;" accept=".pdf" />
+        <span id="upload-status" style="display: none;"></span>
+        <button id="btn-goto-import-from-record" style="display: none;"></button>
+      </div>
+
+      <!-- ==================================================================
+           SCREEN 6: STUNDENPLAN (Apple Calendar Weekly View)
+           ================================================================== -->
+      <div class="content-body" id="tab-schedule" style="display:none">
+        <div class="plan-toolbar">
+          <h2 id="plan-month" aria-live="polite"></h2>
+          <div class="plan-dates">
+            <button type="button" id="plan-prev" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button type="button" id="plan-today">Heute</button>
+            <button type="button" id="plan-next" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="plan-tabs">
+            <button id="plan-week">Woche</button><button id="plan-monthly">Monat</button>
+          </div>
+          <button id="plan-add" class="ink"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>Termin</button>
+        </div>
+        <div class="plan-layout">
+          <div id="planner-grid"></div>
+          <aside class="plan-rail">
+            <div id="plan-upcoming"></div>
+            <div class="plan-tools">
+              <button id="plan-blocks"><svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>Blockkurse<small id="block-note">Kurse auswählen</small></span></button>
+              <button id="schedule-discover"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Stundenplan suchen</button>
+              <button id="btn-schedule-import-ics"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Kalender importieren</button>
+              <input type="file" id="schedule-ics-file-input" accept=".ics" hidden>
+            </div>
+            <div id="plan-day"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           SCREEN 7: KI-EINSTELLUNGEN (macOS Settings Grouped Layout)
+           ================================================================== -->
+      <div class="content-body" id="tab-ai-settings" style="display: none;">
+        <!-- Group 1: Provider Selection -->
+        <section class="card full-width">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">KI-Einstellungen</h2>
+              <p class="card-subtitle">Wähle deinen bevorzugten KI-Anbieter und konfiguriere die Einstellungen.</p>
+            </div>
+            <span class="signal-tag" id="ai-active-status-badge">Verbunden</span>
+          </div>
+
+          <!-- Segmented Provider Buttons (Concept Image Match: Gemini | Ollama | OpenAI) -->
+          <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap;">
+            <label style="flex: 1; min-width: 200px; background: var(--bg-surface-elevated); border: 1.5px solid var(--accent-blue); border-radius: 11px; padding: 1rem; cursor: pointer;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
+                <strong style="color: var(--accent-blue);">Gemini</strong>
+                <span class="signal-tag" style="background: var(--accent-green-subtle); color: var(--accent-green);">Empfohlen</span>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">Schnell, zuverlässig & bestes Reasoning</div>
+              <input type="radio" name="ai-provider-radio" value="google" id="radio-google" checked style="display: none;" />
+            </label>
+
+            <label style="flex: 1; min-width: 200px; background: var(--bg-surface-elevated); border: 1px solid var(--border); border-radius: 11px; padding: 1rem; cursor: pointer;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem;">
+                <strong style="color: var(--accent-purple);">Ollama</strong>
+                <span class="signal-tag">Lokal & privat</span>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);">100% auf deiner Hardware, 0 Cloud-Traffic</div>
+              <input type="radio" name="ai-provider-radio" value="ollama" id="radio-ollama" style="display: none;" />
+            </label>
+
+          </div>
+        </section>
+
+        <!-- Group 2: Google Gemini Configuration -->
+        <section class="card full-width">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Google Gemini Konfiguration</h2>
+              <span class="signal-tag" id="gemini-key-status-badge">Prüfe Schlüssel...</span>
+            </div>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem;">
+              Wo erhältst du einen API-Key? ↗
+            </a>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 0.75rem;">
+            <!-- Current Masked Key Display -->
+            <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem 0.95rem; font-size: 0.82rem;">
+              <div>
+                <span style="color: var(--text-secondary);">Aktuell in .env: </span>
+                <code id="gemini-masked-key-display" style="font-family: 'JetBrains Mono', monospace; color: var(--text-primary);">NOT_CONFIGURED</code>
+              </div>
+              <button type="button" class="btn btn-secondary" id="btn-delete-gemini-key" style="font-size: 0.75rem; color: var(--accent-red); padding: 0.25rem 0.65rem;">
+                Entfernen
+              </button>
+            </div>
+
+            <!-- Key Input Form Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+              <div>
+                <label for="input-gemini-key" style="display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.35rem;">
+                  API-Schlüssel eintragen:
+                </label>
+                <div style="display: flex; gap: 0.45rem;">
+                  <input type="password" id="input-gemini-key" placeholder="AIzaSy... hier einfügen" class="mic-select" style="flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;" />
+                  <button type="button" class="btn btn-secondary" id="btn-toggle-key-visibility" style="padding: 0.45rem 0.65rem;" title="Schlüssel anzeigen">👁</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="select-gemini-model" style="display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.35rem;">
+                  Modell:
+                </label>
+                <select id="select-gemini-model" class="mic-select" style="width: 100%; padding: 0.55rem 0.75rem; font-size: 0.85rem;">
+                  <option value="gemini-helium" selected>Gemini Helium (Standard &amp; Empfohlen · Schnell &amp; Effizient)</option>
+                  <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Schnelles Alltagsmodell)</option>
+                  <option value="gemini-4-neon">Gemini 4 Neon (Starkes Analyse- &amp; Strukturmodell)</option>
+                  <option value="gemini-4-carbon">Gemini 4 Carbon (Flaggschiff · Tiefes Reasoning)</option>
+                  <option value="gemini-3.6-flash">Gemini 3.6 Flash (Legacy Fallback)</option>
+                  <option value="gemini-3.5-flash">Gemini 3.5 Flash (Legacy Fallback)</option>
+                  <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite (Legacy Minimal-Latenz)</option>
+                  <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview (Legacy Pro)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.85rem;">
+              <div id="gemini-key-feedback" style="display: none; font-size: 0.82rem;"></div>
+              <button class="btn btn-primary" id="btn-save-gemini-key" style="margin-left: auto;">
+                Schlüssel speichern & testen
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Group 3: Usage & Cost Metrics (Concept Image Match: 3 Cards) -->
+        <section class="card full-width">
+          <div class="card-header">
+            <h2 class="card-title">Token-Verbrauch & Kosten</h2>
+            <button class="btn btn-secondary" id="btn-refresh-ai-status" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;">
+              Aktualisieren
+            </button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; margin-top: 0.75rem;">
+            <div class="gamify-metric-card">
+              <span class="gamify-metric-value" id="ai-usage-output-tokens">0</span>
+              <span class="gamify-metric-label">Tokens (Diesen Monat)</span>
+              <span style="display: none;" id="ai-usage-input-tokens">0</span>
+            </div>
+            <div class="gamify-metric-card">
+              <span class="gamify-metric-value" id="ai-usage-cost" style="color: var(--accent-green);">0</span>
+              <span class="gamify-metric-label">Geschätzte Kosten</span>
+            </div>
+            <div class="gamify-metric-card">
+              <span class="gamify-metric-value" id="ai-usage-requests" style="color: var(--accent-blue);">0</span>
+              <span class="gamify-metric-label">Mit Pro-Abo / Eigener Key</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Group 4: Moodle Campus-Anbindung -->
+        <section class="card full-width">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Moodle Campus-Anbindung</h2>
+              <p class="card-subtitle">Verbinde deine Lernplattform im Materialbereich.</p>
+            </div>
+            <span class="signal-tag" id="settings-moodle-status-badge">Nicht verbunden</span>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; margin-top: 0.75rem; flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <div style="font-size: 0.86rem; font-weight: 600; color: var(--text-primary);" id="settings-moodle-user-text">Nicht verbunden</div>
+              <div style="font-size: 0.75rem; color: var(--text-secondary);" id="settings-moodle-details-text">Verbinde deinen Moodle-Account im Reiter „Material & Übungen“ für Folien- und BBB-Sync.</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-settings-go-moodle" style="font-size: 0.78rem; padding: 0.4rem 0.95rem;">
+              Moodle-Sync öffnen
+            </button>
+          </div>
+        </section>
+
+        <!-- Hidden Elements for app.js Compatibility -->
+        <div style="display: none;">
+          <span id="ai-model-fast">--</span>
+          <span id="ai-model-standard">--</span>
+          <span id="ai-model-deep">--</span>
+          <span id="ai-health-status-text">--</span>
+          <div id="mock-provider-option"></div>
+          <button id="btn-export-diagnostics"></button>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           DEDICATED ANIMATED FOCUS TIMER TAB
+           ================================================================== -->
+      <div class="content-body" id="tab-timer" style="display: none;">
+        <div class="focus-stage">
+          <section class="focus-stage-card">
+            <div class="focus-stage-head">
+              <div>
+                <span class="focus-stage-eyebrow" id="timer-stage-mode-label">Fokus-Session</span>
+                <h2 class="focus-stage-title">Ruhig arbeiten, ein Block nach dem anderen</h2>
+              </div>
+              <span class="focus-stage-course-pill" id="timer-stage-course-pill">Freier Fokus</span>
+            </div>
+
+            <div class="focus-ring-wrap">
+              <div class="focus-ring-glow" id="timer-ring-glow"></div>
+              <svg class="focus-ring-svg" viewBox="0 0 280 280" aria-hidden="true">
+                <defs>
+                  <linearGradient id="focusRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0066ff" id="timer-grad-start"/>
+                    <stop offset="100%" stop-color="#6d28d9" id="timer-grad-end"/>
+                  </linearGradient>
+                </defs>
+                <circle class="focus-ring-track" cx="140" cy="140" r="118"/>
+                <circle class="focus-ring-progress" id="timer-ring-progress" cx="140" cy="140" r="118" stroke="url(#focusRingGrad)"/>
+              </svg>
+              <div class="focus-ring-center">
+                <div class="focus-ring-time" id="timer-stage-time">25:00</div>
+                <div class="focus-ring-status" id="timer-stage-status">Bereit zum Start</div>
+              </div>
+            </div>
+
+            <div class="focus-stage-presets" id="timer-stage-presets">
+              <button type="button" class="focus-stage-preset active" data-timer-min="25" data-timer-label="Fokus-Session"><strong>25 Min</strong><span>Pomodoro</span></button>
+              <button type="button" class="focus-stage-preset" data-timer-min="50" data-timer-label="Deep Work"><strong>50 Min</strong><span>Deep Work</span></button>
+              <button type="button" class="focus-stage-preset" data-timer-min="5" data-timer-label="Kurze Pause"><strong>5 Min</strong><span>Kurze Pause</span></button>
+              <button type="button" class="focus-stage-preset" data-timer-min="15" data-timer-label="Lange Pause"><strong>15 Min</strong><span>Lange Pause</span></button>
+            </div>
+
+            <div class="focus-stage-controls">
+              <button type="button" class="btn btn-primary focus-stage-start" id="btn-timer-stage-toggle">▶ Fokus starten</button>
+              <button type="button" class="btn btn-secondary" id="btn-timer-stage-reset">Zurücksetzen</button>
+            </div>
+
+            <div class="focus-stage-stats">
+              <div><strong id="timer-sessions-today">0</strong><span>Sessions heute</span></div>
+              <div><strong id="timer-minutes-today">0 Min</strong><span>Fokuszeit heute</span></div>
+              <div><strong id="timer-custom-label">Custom</strong><input type="number" id="timer-custom-min" min="1" max="180" value="25" aria-label="Eigene Dauer in Minuten" class="focus-custom-input"/></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+           WISSENSCHAFT TAB (Research Paper & Whitepaper Breakdown)
+           ================================================================== -->
+      <div class="content-body" id="tab-science" style="display: none;">
+        <section class="science-hero">
+          <div class="science-hero-badge">Research Paper &amp; Whitepaper · Aufgebrochen</div>
+          <h2>Die Wissenschaft hinter Semestra</h2>
+          <p>Warum klassisches „Folien lesen &amp; markieren“ im Studium scheitert — und wie multimodale Wissensfusion, Active Recall, FSRS und Interleaving aus deinen eigenen Unterlagen nachhaltiges Wissen bauen.</p>
+          <div class="science-source-chips">
+            <span class="science-chip">📄 RESEARCH_PAPER.md (v1.0)</span>
+            <span class="science-chip">📘 WHITEPAPER_SCIENCE_BACKED_LEARNING.md</span>
+            <span class="science-chip">🔒 Local-First · Quellenbelegt</span>
+          </div>
+        </section>
+
+        <!-- Kino-Metapher: Das Problem -->
+        <section class="science-card">
+          <div class="science-card-kicker">1 · Das Grundproblem</div>
+          <h3>Das „Kino-Problem“ im Studium</h3>
+          <p class="science-lead">Vorlesungsstoff liegt verstreut auf drei getrennten Kanälen. Ohne Zusammenführung gehen laut Paper die meisten Querverbindungen verloren.</p>
+          <div class="science-trio-grid">
+            <div class="science-trio-item" style="--tri-accent:#0066ff;">
+              <strong>Folien (PDF)</strong>
+              <span>Wie das <em>Drehbuch</em>: nüchtern, formal, stichpunktartig — liefert den exakten Wortlaut und den Folienbeleg.</span>
+            </div>
+            <div class="science-trio-item" style="--tri-accent:#6d28d9;">
+              <strong>Vorlesungs-Audio</strong>
+              <span>Wie die <em>Tonspur</em>: hier fallen die echten Klausurhinweise („Genau diese Falle prüfen wir!“).</span>
+            </div>
+            <div class="science-trio-item" style="--tri-accent:#059669;">
+              <strong>Übungsblätter</strong>
+              <span>Wie die <em>Prüfungsprobe</em>: zeigt, wie das Wissen praktisch berechnet und angewendet werden muss.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dunlosky 2013 -->
+        <section class="science-card">
+          <div class="science-card-kicker">2 · Meta-Studie (Dunlosky et al., 2013)</div>
+          <h3>Was Studierende nutzen vs. was wirklich wirkt</h3>
+          <p class="science-lead">Die meisten verbringen einen Großteil ihrer Lernzeit mit passiven Techniken geringer Langzeitwirkung.</p>
+          <div class="science-bar-list">
+            <div class="science-bar-row is-low">
+              <div class="science-bar-meta"><strong>Erneutes Lesen (Rereading)</strong><span>Niedrige Wirkung · 84 % nutzen es</span></div>
+              <div class="science-bar-track"><div class="science-bar-fill" style="width:84%"></div></div>
+            </div>
+            <div class="science-bar-row is-low">
+              <div class="science-bar-meta"><strong>Markieren (Highlighting)</strong><span>Niedrige Wirkung · 72 % nutzen es</span></div>
+              <div class="science-bar-track"><div class="science-bar-fill" style="width:72%"></div></div>
+            </div>
+            <div class="science-bar-row is-mid">
+              <div class="science-bar-meta"><strong>Zusammenfassungen schreiben</strong><span>Mittlere Wirkung · 68 % nutzen es</span></div>
+              <div class="science-bar-track"><div class="science-bar-fill" style="width:68%"></div></div>
+            </div>
+            <div class="science-bar-row is-high">
+              <div class="science-bar-meta"><strong>Spaced Repetition (FSRS)</strong><span>Sehr hohe Wirkung · nur 11 % nutzen es</span></div>
+              <div class="science-bar-track"><div class="science-bar-fill" style="width:11%"></div></div>
+            </div>
+            <div class="science-bar-row is-high">
+              <div class="science-bar-meta"><strong>Active Recall (Abruf-Training)</strong><span>Sehr hohe Wirkung · nur 8 % nutzen es</span></div>
+              <div class="science-bar-track"><div class="science-bar-fill" style="width:8%"></div></div>
+            </div>
+            <div class="science-bar-row is-high">
+              <div class="science-bar-meta"><strong>Interleaving (Gemischtes Üben)</strong><span>Sehr hohe Wirkung · nur 4 % nutzen es</span></div>
+              <div class="science-bar-track"><div class="science-bar-fill" style="width:4%"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Die 5 Säulen -->
+        <section class="science-card">
+          <div class="science-card-kicker">3 · Die 5 wissenschaftlichen Säulen in Semestra</div>
+          <h3>Wie dein Lernloop daraus aufgebaut ist</h3>
+          <div class="science-pillars-grid">
+            <article class="science-pillar" style="--p-accent:#0066ff;">
+              <div class="science-pillar-num">01</div>
+              <h4>Active Recall &amp; Testing Effect</h4>
+              <p class="science-cite">Roediger &amp; Karpicke (2006)</p>
+              <div class="science-mini-compare">
+                <div><span>4× Lesen</span><div class="mini-track"><i style="width:28%; background:#94a3b8;"></i></div><b>28 %</b></div>
+                <div><span>1× Lesen + 3× Test</span><div class="mini-track"><i style="width:81%; background:#0066ff;"></i></div><b>81 %</b></div>
+              </div>
+              <p>Nach 7 Tagen blieb deutlich mehr hängen, wenn der Stoff aktiv abgerufen statt nur wiederholt gelesen wurde. Semestra setzt das im Tab <strong>Lernen</strong> um.</p>
+            </article>
+
+            <article class="science-pillar" style="--p-accent:#6d28d9;">
+              <div class="science-pillar-num">02</div>
+              <h4>FSRS Spaced Repetition</h4>
+              <p class="science-cite">Ebbinghaus / FSRS Scheduler</p>
+              <p>Statt starrer Abstände berechnet Semestra für jedes Konzept <strong>Schwierigkeit (D)</strong>, <strong>Stabilität (S)</strong> und <strong>Abrufwahrscheinlichkeit R(t)</strong>. Schwache Begriffe kommen früher zurück, sichere später.</p>
+              <div class="science-formula">R(t) = (1 + Faktor · t / S)<sup>−1</sup></div>
+            </article>
+
+            <article class="science-pillar" style="--p-accent:#059669;">
+              <div class="science-pillar-num">03</div>
+              <h4>Interleaving &amp; Synergien</h4>
+              <p class="science-cite">Rohrer &amp; Taylor (2007)</p>
+              <p>Gemischtes Üben über verwandte Fächer hinweg trainiert, <em>welche</em> Methode bei einer unbekannten Klausurfrage passt — statt blind ein Schema abzuarbeiten (Tab <strong>Verbindungen</strong>).</p>
+              <div class="science-stat-pill">+43 % bessere Transferleistung (laut Studie im Whitepaper)</div>
+            </article>
+
+            <article class="science-pillar" style="--p-accent:#ea580c;">
+              <div class="science-pillar-num">04</div>
+              <h4>Cognitive Load &amp; Scaffolding</h4>
+              <p class="science-cite">Sweller (1988)</p>
+              <p>Das Arbeitsgedächtnis fasst nur wenige Einheiten gleichzeitig. Deshalb baut Semestra Hilfen schrittweise ab:</p>
+              <ol class="science-steps">
+                <li>Worked Example (Musterlösung)</li>
+                <li>Faded Scaffold (Ansatz + Hinweis)</li>
+                <li>Freier Active Recall unter Zeitdruck</li>
+              </ol>
+            </article>
+
+            <article class="science-pillar" style="--p-accent:#0891b2;">
+              <div class="science-pillar-num">05</div>
+              <h4>Teilpunkte &amp; Klausur-Simulation</h4>
+              <p class="science-cite">Probeklausur &amp; Semantische Rubrik</p>
+              <p>Freitextantworten werden nicht stur als richtig/falsch gewertet, sondern nach 3 Kriterien:</p>
+              <div class="science-rubric-bar">
+                <span style="width:40%; background:#0066ff;">40 % Konzept</span>
+                <span style="width:30%; background:#0891b2;">30 % Fachbegriffe</span>
+                <span style="width:30%; background:#6d28d9;">30 % Herleitung</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3-Säulen-Wissensfusion + Kölner Phonetik -->
+        <section class="science-card">
+          <div class="science-card-kicker">4 · Technische Umsetzung im Backend</div>
+          <h3>Wissensfusion mit Kölner Phonetik &amp; Quellen-Pflicht</h3>
+          <p class="science-lead">Wenn der Dozent „Sturges-Regel“ sagt, auf der Folie „Sturges Formula“ steht und die Übung nach „Klassenanzahl“ fragt, verschmelzen alle drei Treffer über phonetische + String-Ähnlichkeit (Schwellenwert θ = 0,78) zu <strong>einem</strong> sauberen Konzept mit exakter Quelle.</p>
+          <div class="science-flow-row">
+            <div class="science-flow-box"><strong>1. Quellen</strong><span>Folien · Audio · Übung</span></div>
+            <div class="science-flow-arrow">→</div>
+            <div class="science-flow-box"><strong>2. Entity Resolver</strong><span>Kölner Phonetik + Jaccard/Levenshtein</span></div>
+            <div class="science-flow-arrow">→</div>
+            <div class="science-flow-box"><strong>3. Grounding Guard</strong><span>Keine Frage ohne Quellenbeleg</span></div>
+            <div class="science-flow-arrow">→</div>
+            <div class="science-flow-box"><strong>4. KI-Routing</strong><span>Gemini Helium / 4 Carbon · Ollama</span></div>
+          </div>
+          <div class="science-note">
+            <strong>Transparenz-Hinweis:</strong> Das ältere Research Paper (v1.0, Oktober 2026) beschreibt den Prototypen-Stand unter dem Arbeitstitel <em>„University AI“</em> mit <em>Gemini 3.1 Pro</em> und einem früheren 15/15-Testlauf. Der aktuelle Stand heißt <strong>Semestra</strong>, nutzt die aktuelle Gemini-Element-Konfiguration (<code>gemini-helium</code> / <code>gemini-4-carbon</code>, lokal optional <code>Ollama</code>) und trennt KI-Schätzungen sauber von verifizierten Quellenbelegen.
+          </div>
+        </section>
+
+        <!-- Deep Research Report (25 Seiten, 31 Lernmethoden) -->
+        <section class="science-card">
+          <div class="science-card-kicker">5 · Deep-Research-Report (25 Seiten · 70+ Studien · N &gt; 150.000)</div>
+          <h3>Evidenzbasierte Lernmethoden, VARK-Widerlegung &amp; KLI-Framework</h3>
+          <p class="science-lead">Auswertung des vollständigen 25-seitigen Reports <em>„Evidenzbasierte Lernmethoden, Domänenspezifische Optimierung &amp; die Widerlegung des ‚Lerntypen‘-Mythos“</em> — inklusive Effektstärken-Checks und Replikationsprüfungen.</p>
+
+          <div class="science-kpi-strip">
+            <div class="science-kpi"><strong>31</strong><span>Lernmethoden systematisch geprüft</span></div>
+            <div class="science-kpi"><strong>83,6 %</strong><span>der Studierenden lernen suboptimal</span></div>
+            <div class="science-kpi"><strong>d = 0,00</strong><span>Effekt des VARK-„Lerntypen“-Mythos</span></div>
+            <div class="science-kpi"><strong>70+</strong><span>Primärstudien &amp; Meta-Analysen</span></div>
+          </div>
+
+          <div class="science-evidence-grid">
+            <div class="science-ev-box">
+              <strong>Top-Effektstärken (High Utility)</strong>
+              <ul>
+                <li><b>Practice Testing / Active Recall:</b> g = 0,50–0,61 (mit Feedback <b>g = 0,73</b> · Rowland 2014, Yang et al. 2021 N = 48.478)</li>
+                <li><b>Distributed Practice (Spacing):</b> <b>g = 0,74</b> mit aktivem Abruf</li>
+                <li><b>Free Recall („Blurting“) &amp; 3R:</b> <b>d = 1,07–1,50</b></li>
+                <li><b>Worked Examples &amp; Fading:</b> g = 0,48–0,58 (Novizen)</li>
+                <li><b>Self-Explanation:</b> g = 0,55 (k = 64 Studien)</li>
+                <li><b>Hypercorrection-Effekt:</b> γ = +0,34 (Fehler mit hoher Sicherheit bleiben nach Korrektur stärker haften)</li>
+              </ul>
+            </div>
+
+            <div class="science-ev-box">
+              <strong>Mythen- &amp; Replikations-Checks</strong>
+              <ul>
+                <li><b>VARK-„Lerntypen“ widerlegt:</b> 89–97 % glauben daran, doch Crossover-Studien (Pashler et al. 2008; Rogowsky et al. 2015, 2020) zeigen <b>d = 0,00</b>.</li>
+                <li><b>Domäne schlägt „Lerntyp“ (KLI-Framework):</b> Koedinger et al. (2012) zeigen: Die <em>Wissensstruktur des Fachs</em> bestimmt die beste Methode — nicht der Mensch.</li>
+                <li><b>Handschrift vs. Laptop:</b> Morehead, Dunlosky &amp; Rawson (2019, N = 290) konnten den behaupteten Vorteil aus Mueller &amp; Oppenheimer (2014) in der direkten Replikation nicht bestätigen.</li>
+                <li><b>Fortgeschritten / Neurobiologie:</b> 10s Micro-Offline Replay, GABA-Overlearning &amp; Deliberate Practice (kontextabhängig).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="science-doc-actions">
+            <a class="btn btn-primary" href="/papers/Evidenzbasierte_Lernmethoden_Deep_Research_Report.pdf" target="_blank" rel="noopener">📄 Deep-Research-Report PDF öffnen (25 S.)</a>
+            <a class="btn btn-secondary" href="/papers/University_AI_Research_Paper.pdf" target="_blank" rel="noopener">📑 Research Paper PDF öffnen</a>
+            <a class="btn btn-secondary" href="/papers/WHITEPAPER_SCIENCE_BACKED_LEARNING.md" target="_blank" rel="noopener">Whitepaper (.md)</a>
+            <button type="button" class="btn btn-secondary" id="btn-science-upload-paper">＋ Eigenes Paper / Quelle hochladen</button>
+          </div>
+        </section>
+      </div>
+      <footer class="mobile-legal-footer" aria-label="Rechtliches">
+        <button type="button" class="sidebar-legal-btn" id="btn-open-impressum-mobile">Impressum</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="sidebar-legal-btn" id="btn-open-datenschutz-mobile">Datenschutz</button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- First-Visit Blurred Gate: Aufnahme Rechtlicher Hinweis -->
+  <div id="record-consent-overlay" class="first-visit-overlay is-blurred" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="record-gate-title">
+    <div class="first-visit-card">
+      <div class="first-visit-badge">⚖️ Rechtlicher Hinweis</div>
+      <h3 id="record-gate-title">Bevor du eine Vorlesung aufnimmst</h3>
+      <p>Tonaufnahmen von Vorlesungen, Seminaren oder Gesprächen sind in Deutschland nur mit <strong>ausdrücklicher Einwilligung der Dozentin bzw. des Dozenten</strong> (und ggf. der Hochschule) erlaubt (§ 201 StGB).</p>
+      <ul class="first-visit-list">
+        <li>Deine Aufnahme und Transkription bleiben <strong>lokal auf deinem Gerät</strong>.</li>
+        <li>Du bist selbst dafür verantwortlich, vor dem Start die Erlaubnis einzuholen.</li>
+        <li>Ohne Einwilligung nutze stattdessen den Material-Import für Folien oder eigene Notizen.</li>
+      </ul>
+      <label class="first-visit-check">
+        <input type="checkbox" id="record-gate-checkbox" />
+        <span>Ich habe verstanden und hole vor jeder Aufnahme die Einwilligung ein.</span>
+      </label>
+      <div class="first-visit-actions">
+        <button type="button" class="btn btn-secondary" id="btn-record-gate-back">Zurück zu Lernen</button>
+        <button type="button" class="btn btn-primary" id="btn-record-gate-approve" disabled>Verstanden &amp; Aufnahme öffnen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Visit Guide: Bibliothek -->
+  <div id="vault-intro-overlay" class="first-visit-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="vault-intro-title">
+    <div class="first-visit-card">
+      <div class="first-visit-badge" style="background: rgba(8,145,178,0.12); color: #0e7490;">📚 Kurze Einführung · Bibliothek</div>
+      <h3 id="vault-intro-title">Hier landet alles aus deinen Aufnahmen &amp; Folien</h3>
+      <p>Die Bibliothek ist dein zentrales Wissensarchiv — automatisch sortiert nach Fach und Thema.</p>
+      <ul class="first-visit-list">
+        <li><strong>Notizen:</strong> Alle Mitschriften aus deinen Vorlesungs-Aufnahmen und importierten PDFs.</li>
+        <li><strong>Modul-Karten:</strong> Übersicht je Fach mit allen zugeordneten Dokumenten.</li>
+        <li><strong>Wissensgraph:</strong> Sieh visuell, wie Begriffe zwischen Fächern zusammenhängen.</li>
+      </ul>
+      <div class="first-visit-actions">
+        <button type="button" class="btn btn-primary" id="btn-vault-intro-ok">Alles klar, Bibliothek öffnen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Visit Guide: Material -->
+  <div id="import-intro-overlay" class="first-visit-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="import-intro-title">
+    <div class="first-visit-card">
+      <div class="first-visit-badge" style="background: rgba(5,150,105,0.12); color: #047857;">✨ So funktioniert’s · Material</div>
+      <h3 id="import-intro-title">In 3 einfachen Schritten zu deinen Übungsfragen</h3>
+      <p>Du musst nichts kompliziert einstellen — lade einfach deine Uni-Unterlagen hoch.</p>
+      <ul class="first-visit-list">
+        <li><strong>1. Fach wählen oder anlegen:</strong> Ordne deine Folien (PDF, TXT, MD) dem passenden Modul zu.</li>
+        <li><strong>2. Datei reinziehen:</strong> Semestra liest den Text lokal aus und prüft die Qualität automatisch.</li>
+        <li><strong>3. Analysieren &amp; lernen:</strong> Aus deinen Folien entstehen Konzepte, Quellenbelege und Quizfragen.</li>
+      </ul>
+      <div class="first-visit-actions">
+        <button type="button" class="btn btn-primary" id="btn-import-intro-ok">Los geht’s</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impressum & Datenschutzerklärung Modal -->
+  <div id="legal-modal" class="first-visit-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="first-visit-card" style="max-width: 640px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+        <h3 id="legal-modal-title" style="margin:0;">Impressum &amp; Datenschutz</h3>
+        <button type="button" class="btn btn-secondary" id="btn-close-legal-modal" style="padding:0.3rem 0.65rem;">✕</button>
+      </div>
+      <div class="segmented-control" style="margin-bottom:1rem;">
+        <button type="button" class="segmented-btn active" id="btn-legal-tab-impressum">Impressum</button>
+        <button type="button" class="segmented-btn" id="btn-legal-tab-datenschutz">Datenschutzerklärung</button>
+      </div>
+      <div id="legal-panel-impressum" class="legal-panel">
+        <div class="legal-note-warn"><strong>Transparenz-Hinweis:</strong> <strong>Semestra</strong> und <strong>Hexacore Solutions</strong> sind derzeit noch <strong>keine eingetragenen Marken</strong> und es besteht aktuell <strong>keine Gesellschaftsform (keine GbR, UG oder GmbH)</strong>. Es handelt sich um einen privaten Prototyp / Wettbewerbsbeitrag für <em>opf.rocks 2026</em> (OTH Amberg-Weiden).</div>
+        <p><strong>Projektname:</strong> Semestra (vormals University AI) · Projekt von Hexacore Solutions</p>
+        <p><strong>Verantwortlich gemäß § 5 DDG:</strong><br/>
+           Bruno Fischer<br/>
+           Tulpenweg 4a<br/>
+           92718 Schirmitz<br/>
+           Deutschland</p>
+        <p><strong>Kontakt:</strong><br/>
+           Telefon: <a href="tel:+4915202320833">015202320833</a><br/>
+           E-Mail: <a href="mailto:fischbrun@gmail.com">fischbrun@gmail.com</a></p>
+        <p><strong>Hinweis:</strong> Alle Angaben dienen der Transparenz im Rahmen des Wettbewerbs <em>opf.rocks 2026</em> (OTH Amberg-Weiden). Keine Umsatzsteuer-ID vorhanden.</p>
+      </div>
+      <div id="legal-panel-datenschutz" class="legal-panel" style="display:none;">
+        <p><strong>1. Grundprinzip Local-First:</strong> Alle hochgeladenen PDFs, Vorlesungsaufnahmen, Transkripte, Lernstände, Notizen und Stundenpläne werden ausschließlich lokal auf deinem Gerät (SQLite-Datenbank &amp; lokaler Bibliotheks-Ordner) gespeichert.</p>
+        <p><strong>2. Optionale KI-Verarbeitung (Google Gemini):</strong> Nur wenn du selbst einen eigenen <code>GEMINI_API_KEY</code> einträgst und eine Analyse auslöst, werden ausgewählte Text-Chunks direkt an die Google Gemini API übermittelt. Alternativ ist der lokale Modus über <strong>Ollama</strong> möglich — dann verlassen keine Daten dein Gerät.</p>
+        <p><strong>3. Audio-Aufnahmen:</strong> Mikrofonzugriffe starten nur nach ausdrücklicher Bestätigung des rechtlichen Hinweises und deiner Einwilligung.</p>
+        <p><strong>4. Keine Telemetrie / kein Tracking:</strong> Semestra enthält keine Werbe-Tracker, kein externes Analytics und keine Benutzerkonten in der Cloud.</p>
+        <p><strong>5. Browser-Speicher (localStorage):</strong> Wird nur lokal für Timer-Status, Bestätigungen der Hinweise und dein Probeklausur-Archiv verwendet.</p>
+      </div>
+      <div class="first-visit-actions" style="margin-top:1rem;">
+        <button type="button" class="btn btn-primary" id="btn-legal-modal-ok">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Lecture Note Fullscreen Reader Modal -->
+  <div id="vault-lecture-reader-modal" class="lecture-reader-overlay" style="display: none;">
+    <div class="lecture-reader-card">
+      <div class="lecture-reader-header" style="flex-wrap: wrap; gap: 0.65rem;">
+        <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; flex: 1; min-width: 0;">
+          <span class="signal-tag" id="reader-course-badge" style="background: rgba(41, 151, 255, 0.15); color: #2997FF; font-weight: 600;">Modul</span>
+          <div>
+            <h3 id="reader-lecture-title" style="margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--text-primary);">Vorlesung</h3>
+            <div id="reader-lecture-meta" style="font-size: 0.74rem; color: var(--text-secondary); margin-top: 0.15rem;">Datum · Dozent</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <!-- Prev / Next Stepper Controls inside Reader -->
+          <button type="button" class="btn btn-secondary" id="btn-reader-prev" style="font-size: 0.78rem; padding: 0.35rem 0.7rem;" title="Vorherige Vorlesung">
+            ◀ Vorherige
+          </button>
+          <span id="reader-step-indicator" style="font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); padding: 0 0.25rem;">1 / 5</span>
+          <button type="button" class="btn btn-secondary" id="btn-reader-next" style="font-size: 0.78rem; padding: 0.35rem 0.7rem;" title="Nächste Vorlesung">
+            Nächste ▶
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-reader-close" style="font-size: 0.85rem; padding: 0.35rem 0.65rem; margin-left: 0.5rem;" title="Schließen">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="lecture-reader-body vault-rendered-note" id="reader-rendered-content">
+        <!-- Rendered HTML -->
+      </div>
+
+      <div class="lecture-reader-footer">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-secondary" id="btn-reader-copy" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+            📋 Notiz kopieren
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-reader-jump-notes" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+            📝 Im Notiz-Editor öffnen
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-reader-practice" style="font-size: 0.78rem; padding: 0.35rem 0.85rem;">
+            🎯 Zu diesem Fach üben
+          </button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-reader-close-bottom" style="font-size: 0.78rem; padding: 0.35rem 0.75rem;">
+          Schließen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evidence-Based Cognitive Profile Diagnostic Modal -->
+  <div id="diagnostic-assessment-modal" class="lecture-reader-overlay" style="display: none;">
+    <div class="lecture-reader-card" style="max-width: 780px;">
+      <div class="lecture-reader-header" style="flex-wrap: wrap; gap: 0.65rem;">
+        <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; flex: 1; min-width: 0;">
+          <span class="signal-tag" style="background: rgba(191, 90, 242, 0.15); color: #BF5AF2; font-weight: 700;">🧠 Evidenzbasiert</span>
+          <div>
+            <h3 style="margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--text-primary);">Kognitives Lerner-Profiling & Lern-DNA</h3>
+            <div style="font-size: 0.74rem; color: var(--text-secondary); margin-top: 0.15rem;">Wissenschaftliche Kalibrierung nach Dunlosky (2013) & Sweller CLT (1988)</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-close-diagnostic-modal" style="font-size: 0.85rem; padding: 0.35rem 0.65rem;">✕</button>
+      </div>
+
+      <div class="lecture-reader-body" id="diagnostic-modal-body" style="padding: 1.5rem;">
+        <!-- Screen 1: Diagnostic Questionnaire (Questions 1 to 6) -->
+        <div id="diagnostic-quiz-step-view">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <span class="signal-tag" id="diagnostic-step-counter" style="font-weight: 600;">Frage 1 von 6</span>
+            <span class="signal-tag" id="diagnostic-dimension-tag" style="background: rgba(41, 151, 255, 0.12); color: var(--accent-blue);">Dimension</span>
+          </div>
+
+          <div class="notion-callout" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); margin-bottom: 1.25rem;">
+            <div style="font-size: 0.74rem; color: var(--text-secondary); font-style: italic;" id="diagnostic-scientific-ref">Studienbeleg</div>
+            <h4 id="diagnostic-question-title" style="margin: 0.35rem 0; font-size: 1.02rem; color: var(--text-primary); font-weight: 600;">Frage...</h4>
+            <div id="diagnostic-scenario-text" style="font-size: 0.82rem; color: var(--text-secondary);">Szenario...</div>
+          </div>
+
+          <div id="diagnostic-options-list" style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.5rem;">
+            <!-- Options injected dynamically -->
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <button type="button" class="btn btn-secondary" id="btn-diag-prev" style="font-size: 0.82rem;">◀ Zurück</button>
+            <button type="button" class="btn btn-primary" id="btn-diag-next" style="font-size: 0.82rem; padding: 0.45rem 1.25rem;">Weiter ▶</button>
+          </div>
+        </div>
+
+        <!-- Screen 2: Evaluated Profile Result View -->
+        <div id="diagnostic-result-view" style="display: none; flex-direction: column; gap: 1rem;">
+          <div style="text-align: center; padding: 1.25rem; background: rgba(48, 209, 88, 0.08); border: 1px solid rgba(48, 209, 88, 0.25); border-radius: 12px;">
+            <div style="font-size: 2rem; margin-bottom: 0.25rem;">🎯</div>
+            <h3 id="diag-res-profile-title" style="margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--accent-green);">Profil-Titel</h3>
+            <p id="diag-res-recommendation" style="font-size: 0.84rem; color: var(--text-secondary); margin: 0.4rem auto 0; max-width: 580px;"></p>
+          </div>
+
+          <!-- Cognitive Dimensions Badges Grid -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
+            <div class="gamify-metric-card" style="padding: 0.85rem;">
+              <span class="gamify-metric-label">Gerüst (Scaffolding)</span>
+              <span class="gamify-metric-value" id="diag-res-scaffolding" style="font-size: 0.92rem; color: var(--accent-blue);">–</span>
+            </div>
+            <div class="gamify-metric-card" style="padding: 0.85rem;">
+              <span class="gamify-metric-label">Erklärungs-Modus</span>
+              <span class="gamify-metric-value" id="diag-res-explanation" style="font-size: 0.92rem; color: #BF5AF2;">–</span>
+            </div>
+            <div class="gamify-metric-card" style="padding: 0.85rem;">
+              <span class="gamify-metric-label">Hinweis-Strategie</span>
+              <span class="gamify-metric-value" id="diag-res-hint" style="font-size: 0.92rem; color: var(--accent-orange);">–</span>
+            </div>
+            <div class="gamify-metric-card" style="padding: 0.85rem;">
+              <span class="gamify-metric-label">FSRS Ziel-Behaltungsrate</span>
+              <span class="gamify-metric-value" id="diag-res-retention" style="font-size: 0.92rem; color: var(--accent-green);">–</span>
+            </div>
+          </div>
+
+          <!-- Scientific Citations & Prompts box -->
+          <div class="notion-callout" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); font-size: 0.76rem; color: var(--text-secondary);">
+            <strong style="color: var(--text-primary); display: block; margin-bottom: 0.35rem;">📚 Empirische Studienbelege dieses Profils:</strong>
+            <ul id="diag-res-citations" style="margin: 0; padding-left: 1.2rem; line-height: 1.5;"></ul>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.65rem; margin-top: 0.5rem;">
+            <button type="button" class="btn btn-secondary" id="btn-diag-retake" style="font-size: 0.8rem;">Test wiederholen</button>
+            <button type="button" class="btn btn-primary" id="btn-diag-save-close" style="font-size: 0.8rem; padding: 0.45rem 1.4rem;">Profil anwenden</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ghostwriter Klausur-Auswertungs Modal -->
+  <div id="ghostwriter-result-modal" class="lecture-reader-overlay" style="display: none;">
+    <div class="lecture-reader-card" style="max-width: 820px;">
+      <div class="lecture-reader-header" style="flex-wrap: wrap; gap: 0.65rem;">
+        <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; flex: 1; min-width: 0;">
+          <span class="signal-tag" style="background: rgba(0, 113, 227, 0.12); color: #0071e3; font-weight: 700; white-space: nowrap; flex-shrink: 0;">📑 Klausur-Auswertung</span>
+          <div>
+            <h3 id="ghostwriter-res-course-title" style="margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--text-primary);">Klausurergebnis</h3>
+            <div style="font-size: 0.74rem; color: var(--text-secondary); margin-top: 0.15rem;">Auswertung deiner Aufgaben</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary" id="btn-close-ghostwriter-res-modal" style="font-size: 0.85rem; padding: 0.35rem 0.65rem;">✕</button>
+      </div>
+
+      <div class="lecture-reader-body" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+        <!-- Top Score & Grade Banner -->
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-surface-elevated); border: 1px solid var(--border-strong); border-radius: 12px; padding: 1.25rem;">
+          <div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05em;">Übungsergebnis:</div>
+            <div id="ghostwriter-res-grade" style="font-size: 2.2rem; font-weight: 800; color: var(--accent-green); line-height: 1.2;">–</div>
+            <div id="ghostwriter-res-grade-note" style="font-size: 0.85rem; color: var(--text-primary); font-weight: 600;">–</div>
+          </div>
+
+          <div style="text-align: right;">
+            <div style="font-size: 0.78rem; color: var(--text-secondary);">Gesamtpunktzahl:</div>
+            <div style="font-size: 1.8rem; font-weight: 700; color: var(--text-primary);">
+              <span id="ghostwriter-res-points">–</span> / <span id="ghostwriter-res-total-points">–</span>
+            </div>
+            <span class="signal-tag" id="ghostwriter-res-percentage" style="background: rgba(48, 209, 88, 0.15); color: #30D158; font-weight: 700;">–</span>
+          </div>
+        </div>
+
+        <!-- Task-by-Task Breakdown -->
+        <div style="font-weight: 600; font-size: 0.92rem; color: var(--text-primary);">Aufgaben-Korrektur nach Erwartungshorizont:</div>
+        <div id="ghostwriter-res-tasks-list" style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="lecture-reader-footer" style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btn-ghostwriter-retry-errors">Fehler im Lernmodus wiederholen</button>
+        <button type="button" class="btn btn-secondary" id="btn-ghostwriter-res-close-bottom">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessible Confirmation Modal Overlay -->
+  <div id="confirm-modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px); z-index: 100; align-items: center; justify-content: center;">
+    <div id="confirm-modal-backdrop" style="position: absolute; inset: 0;"></div>
+    <div style="position: relative; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 14px; padding: 1.5rem; max-width: 440px; width: 90%; box-shadow: var(--shadow-lg);">
+      <div id="confirm-modal-icon-badge" style="width: 36px; height: 36px; border-radius: 50%; background: var(--accent-blue-subtle); display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; color: var(--accent-blue);">ℹ</div>
+      <h3 id="confirm-modal-title" style="font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem;">Bestätigung</h3>
+      <p id="confirm-modal-subtitle" style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem;"></p>
+      <p id="confirm-modal-message" style="font-size: 0.88rem; color: var(--text-primary); margin-bottom: 1.25rem;"></p>
+      <div style="display: flex; gap: 0.65rem; justify-content: flex-end;">
+        <button class="btn btn-secondary" id="confirm-modal-btn-cancel">Abbrechen</button>
+        <button class="btn btn-primary" id="confirm-modal-btn-confirm">Bestätigen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       ONBOARDING WIZARD MODAL (First-Run & Universal University Configuration)
+       ==================================================================== -->
+  <dialog id="plan-modal" aria-labelledby="plan-dialog-title" class="plan-dialog"></dialog>
+  <dialog id="new-event" class="plan-dialog">
+    <form id="save-event">
+      <h2>Neuer Termin</h2>
+      <label>Titel<input id="event-title" required maxlength="160" placeholder="Was steht an?"></label>
+      <label>Beginn<input id="event-start" type="datetime-local" required></label>
+      <label>Ende<input id="event-end" type="datetime-local" required></label>
+      <label>Ort<input id="event-place" maxlength="160" placeholder="Optional"></label>
+      <button class="ink">Speichern</button>
+      <button type="button" id="cancel-event">Abbrechen</button>
+    </form>
+  </dialog>
+  <dialog id="setup" autofocus aria-label="Semestra einrichten">
+    <header class="setup-header">
+      <div class="wordmark"><img src="tutor.svg" alt="">Semestra</div>
+      <ol aria-label="Einrichtung">
+        <li aria-current="step"><b>1</b>Hochschule</li>
+        <li><b>2</b>KI verbinden</li>
+        <li><b>3</b>Stundenplan</li>
+        <li><b>4</b>Überblick</li>
+      </ol>
+      <button id="leave-setup">Später einrichten</button>
+    </header>
+    <div class="setup-main">
+      <form id="setup-form">
+        <section>
+          <h1>Wo studierst du?</h1>
+          <p>Wir richten deinen Lernbereich passend zu deiner Hochschule und deinem Studium ein.</p>
+          <label for="campus">Hochschule</label>
+          <div class="entry">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input id="campus" maxlength="180" required placeholder="Hochschule suchen oder eingeben" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="matches" aria-autocomplete="list">
+            <div id="matches" class="matches-list" role="listbox" hidden></div>
+          </div>
+          <label for="program">Studiengang <span id="program-hint"></span></label>
+          <div class="entry">
+            <svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></svg>
+            <input id="program" maxlength="150" placeholder="Studiengang wählen oder eingeben" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="program-matches" aria-autocomplete="list">
+            <div id="program-matches" class="matches-list" role="listbox" hidden></div>
+          </div>
+          <label for="profile-term">Fachsemester</label>
+          <div class="entry"><input id="profile-term" inputmode="numeric" maxlength="2" placeholder="In welchem Semester bist du?" autocomplete="off"></div>
+          <small>Beim Wechsel bleiben deine bisherigen Inhalte im alten Lernbereich.</small>
+        </section>
+        <section hidden>
+          <h1>KI verbinden</h1>
+          <p>Gemini sucht nach deiner Lernplattform, deinem Stundenplan und Prüfungsinfos. Google erhält Hochschule, Studiengang und Fachsemester. Es können API-Kosten entstehen.</p>
+          <label for="campus-key">Gemini API-Schlüssel <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Schlüssel erstellen ↗</a></label>
+          <div class="entry">
+            <svg viewBox="0 0 24 24"><circle cx="16" cy="8" r="5"/><path d="M12 12 3 21m3-3 3 3m0-6 2 2"/></svg>
+            <input type="password" id="campus-key" autocomplete="off" placeholder="Schlüssel einfügen" maxlength="256">
+          </div>
+          <small id="key-caption">Der geprüfte Schlüssel wird lokal in der .env-Datei gespeichert.</small>
+        </section>
+        <section hidden>
+          <h1>Dein Stundenplan</h1>
+          <p id="plan-message" role="status"></p>
+          <button type="button" class="guide-link" id="retry-plan" hidden>Erneut suchen</button>
+          <input type="file" id="setup-ics" accept=".ics,text/calendar" hidden>
+          <button type="button" class="journey-drop" id="pick-ics">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6m-3-3v6"/></svg>
+            <strong>Eigene Kalenderdatei wählen</strong><small>.ics · bis 2 MB · bleibt lokal</small>
+          </button>
+          <small id="plan-warning" hidden>Beim Abschluss ersetzt die Auswahl den bisherigen Import. Eigene Termine bleiben erhalten.</small>
+          <div id="ics-review" hidden aria-live="polite">
+            <strong></strong><p></p><small></small>
+            <button type="button" id="clear-ics">Datei entfernen</button>
+          </div>
+        </section>
+        <section hidden>
+          <h1>Dein Überblick</h1>
+          <div id="campus-summary"></div>
+          <label for="given-name">Dein Name <span>Optional</span></label>
+          <div class="entry"><input id="given-name" placeholder="Wie dürfen wir dich nennen?" maxlength="100" autocomplete="given-name"></div>
+          <details>
+            <summary>Weitere Profilangaben</summary>
+            <label for="profile-email">E-Mail</label><div class="entry"><input id="profile-email" type="email" autocomplete="email"></div>
+
+            <label for="profile-grade">Zielnote</label><div class="entry"><input id="profile-grade" type="number" step="0.1" min="1" max="4"></div>
+          </details>
+        </section>
+        <div id="setup-status" role="status"></div>
+        <div class="setup-actions">
+          <button type="button" id="previous" hidden aria-label="Zurück">←</button>
+          <button type="submit" class="ink" id="advance"><span>Weiter</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <button id="skip-plan" type="button" hidden>Später hinzufügen</button>
+        <button id="skip-key" type="button" hidden>Ohne KI fortfahren</button>
+      </form>
+      <div id="found-plan" hidden></div>
+      <div class="study-art">
+        <div class="field"></div>
+        <i></i><i></i><i></i><i></i>
+        <video src="portrait.webm" preload="auto" muted playsinline loop aria-hidden="true"></video>
+        <button id="motion" aria-label="Animation pausieren" title="Animation pausieren"></button>
+      </div>
+    </div>
+    <footer>
+      <span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Lokales Profil</span>
+      <button id="help-open"><b>?</b> Hilfe</button>
+    </footer>
+  </dialog>
+  <dialog id="journey" aria-labelledby="journey-title"></dialog>
+  <dialog id="setup-help">
+    <h2>So funktioniert Semestra</h2>
+    <p>Tippe den Namen deiner Hochschule ein. Falls kein Vorschlag passt, kannst du einfach mit deinem Text fortfahren. Bei ähnlichen Namen hilft der Ort.</p>
+    <p>Mit einem eigenen Gemini-Schlüssel kannst du öffentliche Hochschulinformationen nachschlagen. Prüfe Fristen direkt in den verlinkten Quellen. Ohne Schlüssel kannst du Fächer anlegen und Materialien sammeln.</p>
+    <p>Über dein Profil erreichst du die Einrichtung jederzeit wieder. Deinen Schlüssel kannst du unter „KI-Setup“ entfernen.</p>
+    <form method="dialog"><button class="ink">Verstanden</button></form>
+  </dialog>
+
+  <!-- Mobile Bottom Tab Bar (< 768px Viewports) -->
+  <nav class="mobile-tab-bar" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-tab-btn" data-tab="import">Material</button>
+    <button type="button" class="mobile-tab-btn" data-tab="vault">Bibliothek</button>
+    <button type="button" class="mobile-tab-btn" data-tab="schedule">Plan</button>
+    <button type="button" class="mobile-tab-btn" data-tab="timer">Fokus</button>
+    <button type="button" class="mobile-tab-btn" data-tab="science">Wissenschaft</button>
+    <button type="button" class="mobile-tab-btn" data-tab="record">Aufnahme</button>
+    <button type="button" class="mobile-tab-btn" data-tab="ai-settings">KI-Setup</button>
+    <button type="button" class="mobile-tab-btn active" data-tab="learning">
+      <span>🎯</span><span>Lernen</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" data-tab="courses">
+      <span>📚</span><span>Fächer</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" data-tab="ghostwriter">
+      <span>📑</span><span>Probeklausur</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" data-tab="synergy">
+      <span>⚡</span><span>Verbindungen</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" id="btn-mobile-open-onboarding">
+      <span>👤</span><span>Profil</span>
+    </button>
+  </nav>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Confetti Canvas for Celebrations -->
+  <canvas id="confetti-canvas" style="position: fixed; inset: 0; pointer-events: none; z-index: 700; display: none;"></canvas>
+
+  <!-- Main JavaScript App Bundle -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+

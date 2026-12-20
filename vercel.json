@@ -47,6 +47,10 @@
     {
       "source": "/semestra/:path*",
       "destination": "/index.html"
+    },
+    {
+      "source": "/semestra-app",
+      "destination": "/semestra-app/index.html"
     }
   ]
 }
