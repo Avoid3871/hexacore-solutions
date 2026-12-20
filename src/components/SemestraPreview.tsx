@@ -148,11 +148,63 @@ export const SemestraPreview = () => {
               Quellcode auf GitHub (public) ↗
             </a>
             <a
+              href="#produktfilm"
+              className="rounded-full border border-white/20 hover:bg-white/10 px-5 py-3 text-sm font-medium text-white/90 transition-colors"
+            >
+              Produktfilm (0:30) ↓
+            </a>
+            <a
               href="#vorschau"
               className="rounded-full border border-white/15 hover:bg-white/10 px-5 py-3 text-sm font-medium text-white/80 transition-colors"
             >
               Screenshots ↓
             </a>
+          </div>
+        </section>
+
+        {/* Product Launch Video (16:9) */}
+        <section id="produktfilm" className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-blue-400">Produktfilm &amp; Briefing</p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Semestra in 30 Sekunden</h2>
+            </div>
+            <a
+              href="/semestra/semestra-launch-16x9.mp4"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-mono text-white/60 hover:text-white transition-colors"
+            >
+              Direktlink / MP4 ↗
+            </a>
+          </div>
+
+          <div className="rounded-2xl border border-white/15 bg-white/[0.03] overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-black/40 text-xs font-mono text-white/50">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+              </div>
+              <span>Semestra Launch Film · 16:9 · 0:30</span>
+              <span className="hidden sm:inline">1080p</span>
+            </div>
+            <div className="bg-black">
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster="/semestra/01_learning_practice.png"
+                className="w-full aspect-video block bg-black"
+              >
+                <source src="/semestra/semestra-launch-16x9.mp4" type="video/mp4" />
+                Dein Browser unterstützt die HTML5-Videowiedergabe nicht.{' '}
+                <a href="/semestra/semestra-launch-16x9.mp4" className="underline text-blue-400">
+                  Video direkt öffnen
+                </a>
+                .
+              </video>
+            </div>
           </div>
         </section>
 
