@@ -180,6 +180,24 @@ export const SemestraPreview = () => {
               Studierende klar sehen, was als Nächstes dran ist, und Schritt für Schritt dranbleiben.
             </p>
           </div>
+          <div className="lg:col-span-2 border-t border-white/10 pt-6 grid gap-5 md:grid-cols-2">
+            <div className="space-y-1.5">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-blue-300">Warum aktuell wie Duolingo?</p>
+              <p className="text-sm text-white/70 leading-relaxed">
+                Im aktuellen Prototyp ist das Lernen bewusst spielerisch — ähnlich wie bei <strong className="text-white">Duolingo</strong> —
+                aufgebaut, um mehr Spaß und Leichtigkeit ins tägliche Üben zu bringen. Genau das hilft mir persönlich
+                dabei, konsequenter dranzubleiben und regelmäßig kleine Einheiten zu machen.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-purple-300">Vision: Individuell &amp; professionell</p>
+              <p className="text-sm text-white/70 leading-relaxed">
+                Langfristig soll Semestra einen zweiten, ruhigen <strong className="text-white">Profi-/Fokus-Modus ohne Gamification</strong> bekommen —
+                damit jede Person selbst entscheiden kann, ob sie spielerisch lernen oder schlicht, individuell und
+                maximal professionell arbeiten möchte.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* Interactive Screenshot Preview */}

@@ -145,8 +145,7 @@
           <div class="sidebar-avatar" id="sidebar-user-avatar">T</div>
           <div class="sidebar-profile-info">
             <div class="sidebar-profile-level">
-              <span id="sidebar-profile-level-badge">Level 1</span>
-              <span style="color: #ffd700;">👑</span>
+              <span id="sidebar-profile-level-badge">Stufe 1</span>
             </div>
             <div class="sidebar-profile-sub" id="sidebar-user-university">Hochschule wählen</div>
           </div>
@@ -276,36 +275,56 @@
             </div>
           </section>
 
-          <!-- Right: Gamification 4-Card Horizontal Row -->
+          <!-- Right: Clean Metric 4-Card Horizontal Row (No Emojis) -->
           <section class="duo-gamify-grid">
-            <div class="gamify-metric-card" title="Tägliche Lernserie">
-              <span class="gamify-metric-icon">🔥</span>
+            <div class="gamify-metric-card clean-stat-tile" title="Tägliche Lernserie">
+              <span class="gamify-metric-icon clean-stat-icon" style="color:#059669;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </span>
               <span class="gamify-metric-value" id="duo-streak-count">0</span>
-              <span class="gamify-metric-label">Tage Serie</span>
+              <span class="gamify-metric-label">Lernserie (Tage)</span>
             </div>
-            <div class="gamify-metric-card" title="Erfahrungspunkte gesamt">
-              <span class="gamify-metric-icon">💎</span>
+            <div class="gamify-metric-card clean-stat-tile" title="Gesammelte Lernpunkte">
+              <span class="gamify-metric-icon clean-stat-icon" style="color:#0066ff;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
               <span class="gamify-metric-value" id="duo-total-xp-display">0</span>
-              <span class="gamify-metric-label">XP gesamt</span>
+              <span class="gamify-metric-label">Lernpunkte</span>
             </div>
-            <div class="gamify-metric-card" id="duo-hearts-container" title="3 Leben für diese Lerneinheit">
-              <span class="gamify-metric-icon">❤️</span>
+            <div class="gamify-metric-card clean-stat-tile" id="duo-hearts-container" title="Fehlerpuffer für diese Einheit">
+              <span class="gamify-metric-icon clean-stat-icon" style="color:#6d28d9;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
               <span class="gamify-metric-value" id="duo-hearts-display">3/3</span>
-              <span class="gamify-metric-label">Leben</span>
+              <span class="gamify-metric-label">Fehlerpuffer</span>
             </div>
-            <div class="gamify-metric-card" title="Akademisches Level">
-              <span class="gamify-metric-icon">👑</span>
-              <span class="gamify-metric-value" id="duo-level-badge" style="font-size: 0.95rem;">Level 2</span>
-              <span class="gamify-metric-label">Lernlevel</span>
+            <div class="gamify-metric-card clean-stat-tile" title="Aktuelle Fortschrittsstufe">
+              <span class="gamify-metric-icon clean-stat-icon" style="color:#0891b2;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+              </span>
+              <span class="gamify-metric-value" id="duo-level-badge" style="font-size: 1rem;">Stufe 1</span>
+              <span class="gamify-metric-label">Fortschritt</span>
             </div>
           </section>
         </div>
 
-        <!-- Section C: Interactive Quiz Hero Card (Concept Centerpiece) -->
-        <section class="quiz-hero-card">
+        <!-- Clean Green Starter Card (Default view before opening blurred method picker) -->
+        <section class="learning-starter-card" id="learning-starter-card">
+          <div class="learning-starter-eyebrow">Kurze Lerneinheit</div>
+          <h3 class="learning-starter-title">Kleinen Test starten?</h3>
+          <p class="learning-starter-sub" id="learning-starter-sub">Wähle deine bevorzugte Lernmethode und starte ruhig — Schritt für Schritt aus deinen Unterlagen.</p>
+          <button type="button" class="learning-starter-btn" id="btn-open-learning-methods">
+            <span>Lernmethode wählen &amp; starten</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <!-- Section C: Interactive Quiz Hero Card (Shown after method selection) -->
+        <section class="quiz-hero-card" id="learning-quiz-section" hidden>
           <!-- Top Row: Progress, Badges & Audio Toggle -->
           <div class="quiz-top-meta">
             <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary" id="btn-learning-back-starter" style="font-size: 0.74rem; padding: 0.25rem 0.65rem;">← Methode</button>
               <span style="font-size: 0.84rem; font-weight: 500; color: var(--text-secondary);" id="duo-question-counter-label">
                 Frage <strong id="duo-question-num" style="color: var(--text-primary);">1</strong> von <span id="duo-question-total">5</span>
               </span>
@@ -378,7 +397,7 @@
           <!-- Feynman Self-Explanation Drawer (Chi 2014 Constructive Mode) -->
           <div id="duo-feynman-box" style="display: none; margin-top: 0.75rem; padding: 0.85rem 1rem; background: rgba(48, 209, 88, 0.07); border: 1px solid rgba(48, 209, 88, 0.35); border-radius: 10px; font-size: 0.84rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-              <strong style="color: #30D158; font-size: 0.82rem;">🎙️ Feynman-Technik: Erkläre das Prinzip einem Erstsemester in 1–2 eigenen Sätzen</strong>
+              <strong style="color: #047857; font-size: 0.82rem;">Feynman-Technik: Erkläre das Prinzip in 1–2 eigenen, einfachen Sätzen</strong>
               <button type="button" class="btn btn-ghost" id="btn-close-duo-feynman" style="font-size: 0.74rem; padding: 0.1rem 0.4rem;">✕</button>
             </div>
             <textarea id="duo-feynman-textarea" class="ghostwriter-answer-textarea" style="min-height: 68px; font-size: 0.82rem; padding: 0.5rem 0.75rem; margin-bottom: 0.5rem;" placeholder="Erkläre den Kerngedanken ohne Auswendiglernen in deinen eigenen Worten..."></textarea>
@@ -502,7 +521,7 @@
                 <input type="text" id="new-course-code" placeholder="" class="mic-select" style="width: 100%;" />
               </div>
               <div>
-                <label for="new-course-prof" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Dozent / Professor</label>
+                <label for="new-course-prof" style="font-size: 0.75rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Kursleitung (optional)</label>
                 <input type="text" id="new-course-prof" placeholder="" class="mic-select" style="width: 100%;" />
               </div>
               <div>
@@ -620,9 +639,9 @@
 
             <div>
               <label for="exercise-task-input" style="display: block; font-size: 0.78rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.25rem;">
-                Aufgabenstellung des Professors *:
+                Eigene Aufgabenstellung *:
               </label>
-              <textarea id="exercise-task-input" rows="4" placeholder="Kopiere hier die Aufgabenstellung deines Professors rein..." style="width: 100%; padding: 0.75rem 0.85rem; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); font-size: 0.9rem; font-family: inherit; line-height: 1.5; outline: none;"></textarea>
+              <textarea id="exercise-task-input" rows="4" placeholder="Kopiere hier deine Aufgabenstellung rein..." style="width: 100%; padding: 0.75rem 0.85rem; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary); font-size: 0.9rem; font-family: inherit; line-height: 1.5; outline: none;"></textarea>
             </div>
 
             <div>
@@ -1202,7 +1221,7 @@
 
 
       <!-- ==================================================================
-           SCREEN 8: PREDICTIVE KLAUSUR-GHOSTWRITER (Dozenten-DNA Probeklausuren)
+           SCREEN 8: PREDICTIVE KLAUSUR-GHOSTWRITER (Prüfungsrelevanz Probeklausuren)
            ================================================================== -->
       <div class="content-body" id="tab-ghostwriter" style="display: none;">
         <!-- Sticky Exam Timer Banner (Shown during interactive simulation) -->
@@ -1379,7 +1398,7 @@
           </div>
         </section>
 
-        <!-- Split Feeds: Live-Transkription & Professor Memory -->
+        <!-- Split Feeds: Live-Transkription & Prüfungshinweise -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
           <!-- Left: Live Transcription -->
           <section class="card">
@@ -1397,10 +1416,10 @@
             </div>
           </section>
 
-          <!-- Right: Professor Memory (Prüfungshinweise) -->
+          <!-- Right: Prüfungshinweise (Prüfungshinweise) -->
           <section class="card">
             <div class="card-header">
-              <h2 class="card-title">Professor Memory</h2>
+              <h2 class="card-title">Prüfungshinweise</h2>
               <span class="signal-tag must-know">Prüfungsrelevant</span>
             </div>
             <div class="transcript-box" id="signals-feed">
@@ -1872,6 +1891,37 @@ Das Markdown mit YAML-Frontmatter und Klausurhinweisen wird nach Aufnahmeende ge
         <button type="button" class="sidebar-legal-btn" id="btn-open-datenschutz-mobile">Datenschutz</button>
       </footer>
     </main>
+  </div>
+
+  <!-- Blurred Learning Method Picker Overlay -->
+  <div id="learning-method-overlay" class="first-visit-overlay is-blurred" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="learning-method-title">
+    <div class="first-visit-card learning-method-modal">
+      <div class="learning-starter-eyebrow" style="margin-bottom:0.45rem;">Kurzer Test</div>
+      <h3 id="learning-method-title">Welche Lernmethode möchtest du jetzt nutzen?</h3>
+      <p>Alles direkt aus dem ausgewählten Fach — kurz, fokussiert und jederzeit wechselbar.</p>
+      <div class="learning-method-grid">
+        <button type="button" class="learning-method-option is-recommended" data-learning-method="ALL">
+          <strong>Gemischter Kurztest</strong>
+          <span>Bester Mix aus Abruf, Verständnis &amp; Auswahl</span>
+          <small>Empfohlen</small>
+        </button>
+        <button type="button" class="learning-method-option" data-learning-method="MULTIPLE_CHOICE">
+          <strong>Multiple Choice</strong>
+          <span>Schnell ankreuzen &amp; direktes Feedback</span>
+        </button>
+        <button type="button" class="learning-method-option" data-learning-method="ACTIVE_RECALL">
+          <strong>Active Recall</strong>
+          <span>Antwort frei aus dem Gedächtnis formulieren</span>
+        </button>
+        <button type="button" class="learning-method-option" data-learning-method="CONCEPTUAL">
+          <strong>Konzept-Check</strong>
+          <span>Zusammenhänge sicher erklären &amp; übertragen</span>
+        </button>
+      </div>
+      <div class="first-visit-actions" style="margin-top:1rem;">
+        <button type="button" class="btn btn-secondary" id="btn-close-learning-methods">Abbrechen</button>
+      </div>
+    </div>
   </div>
 
   <!-- First-Visit Blurred Gate: Aufnahme Rechtlicher Hinweis -->

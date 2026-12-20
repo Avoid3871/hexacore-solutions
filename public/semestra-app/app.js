@@ -1391,7 +1391,7 @@ function renderMarkdownNoteToHtml(content) {
     if (line.trim().startsWith('> [!TIP]')) {
       if (inList) { out.push('</ul>'); inList = false; }
       const text = line.replace(/^>\s*\[!TIP\]\s*/, '');
-      out.push(`<div class="note-callout note-callout-tip"><strong>Dozenten-Tipp:</strong> ${formatInlineMarkdown(text)}`);
+      out.push(`<div class="note-callout note-callout-tip"><strong>Klausur-Tipp:</strong> ${formatInlineMarkdown(text)}`);
       while (i + 1 < lines.length && lines[i + 1].trim().startsWith('>')) {
         i++;
         out.push(`<br>${formatInlineMarkdown(lines[i].replace(/^>\s*/, ''))}`);
@@ -1821,7 +1821,7 @@ function renderVaultModulesView() {
           <div class="lecture-signal-alert ${isAlert ? 'must-know' : 'hint'}">
             <span>${isAlert ? '⚠️' : '💡'}</span>
             <div>
-              <strong>${escapeHtml(sig.tag)}:</strong> ${escapeHtml(sig.text || 'Prüfungsrelevanter Dozenten-Hinweis')}
+              <strong>${escapeHtml(sig.tag)}:</strong> ${escapeHtml(sig.text || 'Prüfungsrelevanter Hinweis')}
             </div>
           </div>
         `;
@@ -2895,11 +2895,11 @@ function refillGamifyHearts() {
 }
 
 function getLevelInfo(totalXp) {
-  if (totalXp < 120) return { level: 1, title: 'Erstsemester' };
-  if (totalXp < 350) return { level: 2, title: 'Bachelor-Profi' };
-  if (totalXp < 750) return { level: 3, title: 'Klausur-Champion' };
-  if (totalXp < 1500) return { level: 4, title: 'Master-Anwärter' };
-  return { level: 5, title: 'Mastery-Genius' };
+  if (totalXp < 120) return { level: 1, title: 'Basis' };
+  if (totalXp < 350) return { level: 2, title: 'Aufbau' };
+  if (totalXp < 750) return { level: 3, title: 'Sicher' };
+  if (totalXp < 1500) return { level: 4, title: 'Routine' };
+  return { level: 5, title: 'Meister' };
 }
 
 function updateGamifyBarUI() {
@@ -2908,21 +2908,21 @@ function updateGamifyBarUI() {
   const xpEl = document.getElementById('duo-total-xp-display');
   const heartsEl = document.getElementById('duo-hearts-display');
   const levelEl = document.getElementById('duo-level-badge');
+  const sideLevelEl = document.getElementById('sidebar-profile-level-badge');
 
   if (streakEl) streakEl.textContent = state.streak || 0;
   if (xpEl) xpEl.textContent = state.totalXp || 0;
   if (heartsEl) {
     const hearts = Math.max(0, state.hearts !== undefined ? state.hearts : 3);
-    let html = '';
-    for (let i = 0; i < 3; i++) {
-      const filled = i < hearts;
-      html += `<svg width="15" height="15" viewBox="0 0 24 24" fill="${filled ? '#ef4444' : 'none'}" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 2px;"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
-    }
-    heartsEl.innerHTML = html;
+    heartsEl.textContent = `${hearts}/3`;
   }
   if (levelEl) {
     const lvl = getLevelInfo(state.totalXp || 0);
-    levelEl.textContent = `Level ${lvl.level}: ${lvl.title}`;
+    levelEl.textContent = `Stufe ${lvl.level}`;
+  }
+  if (sideLevelEl) {
+    const lvl = getLevelInfo(state.totalXp || 0);
+    sideLevelEl.textContent = `Stufe ${lvl.level}`;
   }
 }
 updateGamifyBarUI();
@@ -3111,13 +3111,15 @@ async function loadLearningSession(mode = 'normal') {
     if (session.weakFallback) showToast('Keine offenen Fehler. Du übst mit deinen übrigen Fragen.', 'info');
     firstQuestionId=null;
     currentQuizSession = session;
+    fullLoadedQuestions = Array.isArray(session.questions) ? [...session.questions] : [];
     currentQuestionIndex = 0;
     sessionAttemptsLog = [];
     userTotalXp = 0;
     attemptPending = false;
     const xpEl = document.getElementById('duo-xp');
-    if (xpEl) xpEl.textContent = '0 XP in dieser Session';
+    if (xpEl) xpEl.textContent = '0 Pkt. Session';
 
+    syncLearningStarterVisibility();
     renderCurrentQuizQuestion();
   } catch (err) {
     if (err.name === 'AbortError' || generation !== learningGeneration || activeTab !== 'learning') return;
@@ -3134,6 +3136,53 @@ async function loadLearningSession(mode = 'normal') {
       promptEl.appendChild(retry);
     }
   }
+}
+
+let learningSessionActive = false;
+let learningMethodFilter = 'ALL';
+let fullLoadedQuestions = [];
+
+function syncLearningStarterVisibility() {
+  const starter = document.getElementById('learning-starter-card');
+  const quiz = document.getElementById('learning-quiz-section');
+  const sub = document.getElementById('learning-starter-sub');
+  const hasQuestions = fullLoadedQuestions.length > 0 || (currentQuizSession?.questions?.length || 0) > 0;
+  if (!hasQuestions) {
+    if (starter) starter.hidden = true;
+    if (quiz) quiz.hidden = true;
+    return;
+  }
+  if (starter) starter.hidden = learningSessionActive;
+  if (quiz) quiz.hidden = !learningSessionActive;
+  if (sub) {
+    const n = fullLoadedQuestions.length || currentQuizSession.questions.length;
+    sub.textContent = `${n} Fragen bereit — wähle deine Lernmethode für eine kurze, fokussierte Einheit.`;
+  }
+}
+
+function startLearningWithMethod(method = 'ALL') {
+  learningMethodFilter = method;
+  const sourceQs = fullLoadedQuestions.length ? fullLoadedQuestions : (currentQuizSession?.questions || []);
+  let chosen = sourceQs;
+  if (method !== 'ALL') {
+    const filtered = sourceQs.filter((q) => {
+      const t = String(q.type || q.questionType || '').toUpperCase();
+      if (method === 'CONCEPTUAL') return ['CONCEPTUAL', 'APPLICATION', 'TRANSFER', 'ERROR_ANALYSIS'].includes(t);
+      return t === method;
+    });
+    if (filtered.length > 0) {
+      chosen = filtered;
+    } else {
+      showToast('Für diese Methode sind in diesem Fach noch keine eigenen Fragen da — wir starten gemischt.', 'info');
+    }
+  }
+  currentQuizSession = { ...(currentQuizSession || {}), questions: chosen };
+  currentQuestionIndex = 0;
+  learningSessionActive = true;
+  const ov = document.getElementById('learning-method-overlay');
+  if (ov) ov.style.display = 'none';
+  syncLearningStarterVisibility();
+  renderCurrentQuizQuestion();
 }
 
 function renderCurrentQuizQuestion() {
@@ -3641,7 +3690,7 @@ async function submitUserAttempt(userAnswer, triggeredElement) {
       feedbackEl.classList.add('quiz-feedback-enter');
 
       feedbackEl.querySelector('#btn-feedback-open-tutor')?.addEventListener('click', () => {
-        triggerSocraticTutor('Erkläre mir bitte anschaulich, warum meine Antwort nicht ganz richtig war und worauf der Professor in der Klausur achtet.');
+        triggerSocraticTutor('Erkläre mir bitte anschaulich, warum meine Antwort nicht ganz richtig war und worauf es in der Klausur ankommt.');
       });
       feedbackEl.querySelector('#btn-feedback-open-feynman')?.addEventListener('click', () => {
         const fb = document.getElementById('duo-feynman-box');
@@ -4089,7 +4138,7 @@ async function loadCoursesList() {
                 <div class="course-tile-monogram">${escapeHtml(initials)}</div>
                 <div style="min-width:0; flex:1;">
                   <h3 class="course-tile-name">${escapeHtml(c.name)}</h3>
-                  <p class="course-tile-prof">${escapeHtml(c.professor || 'Kein Dozent angegeben')}</p>
+                  <p class="course-tile-prof">${escapeHtml(c.professor || 'Kursleitung optional')}</p>
                 </div>
               </div>
             </div>
@@ -4533,7 +4582,7 @@ async function loadCourseQuestionsList(courseId) {
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 Musterlösung anzeigen
               </button>
-              <div id="${solId}" style="display: none; margin-top: 0.45rem; padding: 0.65rem 0.85rem; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; line-height: 1.45; white-space: pre-wrap;"><strong>Musterlösung des Dozenten:</strong>
+              <div id="${solId}" style="display: none; margin-top: 0.45rem; padding: 0.65rem 0.85rem; background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 6px; font-size: 0.82rem; color: #e2e8f0; line-height: 1.45; white-space: pre-wrap;"><strong>Musterlösung:</strong>
 ${escapeHtml(solutionText)}</div>
             </div>
           </div>
@@ -5598,7 +5647,7 @@ async function executeBbbImport({ force = false } = {}) {
       }),
     });
 
-    updateLiveProgress(3, 70, '3. Transkription & Chunks werden mit Professor-Memory verknüpft...');
+    updateLiveProgress(3, 70, '3. Transkription & Chunks werden mit Prüfungshinweise verknüpft...');
 
     const data = await res.json();
     if (!res.ok || !data.success) {
@@ -7544,6 +7593,7 @@ function maybeShowTabIntro(tab) {
     { tab: 'vault', id: 'vault-intro-overlay' },
     { tab: 'import', id: 'import-intro-overlay' },
     { tab: 'ghostwriter', id: 'ghostwriter-result-modal' },
+    { tab: 'learning', id: 'learning-method-overlay' },
   ];
   for (const item of overlays) {
     if (item.tab !== tab) {
@@ -7629,6 +7679,25 @@ document.addEventListener('keydown', (e) => {
   const legal = document.getElementById('legal-modal');
   if (legal && legal.style.display !== 'none') legal.style.display = 'none';
 });
+document.getElementById('btn-open-learning-methods')?.addEventListener('click', () => {
+  const ov = document.getElementById('learning-method-overlay');
+  if (ov) ov.style.display = 'flex';
+});
+document.getElementById('btn-close-learning-methods')?.addEventListener('click', () => {
+  const ov = document.getElementById('learning-method-overlay');
+  if (ov) ov.style.display = 'none';
+});
+document.getElementById('learning-method-overlay')?.addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) e.currentTarget.style.display = 'none';
+});
+document.querySelectorAll('[data-learning-method]').forEach((btn) => {
+  btn.addEventListener('click', () => startLearningWithMethod(btn.dataset.learningMethod || 'ALL'));
+});
+document.getElementById('btn-learning-back-starter')?.addEventListener('click', () => {
+  learningSessionActive = false;
+  syncLearningStarterVisibility();
+});
+
 document.getElementById('btn-science-upload-paper')?.addEventListener('click', () => {
   switchToTab('import');
   showToast('Wähle ein Fach und ziehe dein Paper als PDF oder Markdown hinein.', 'info');

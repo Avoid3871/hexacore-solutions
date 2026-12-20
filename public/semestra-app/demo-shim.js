@@ -46,17 +46,17 @@
     const method = (init?.method || (typeof input === 'object' && input?.method) || 'GET').toUpperCase();
 
     if (p === '/api/courses' && method === 'GET') return jsonResp(d.courses || []);
-    if (p === '/api/profile') return jsonResp(d.profile || { name: 'Jury-Gast', universityId: 'oth-aw', setupCompleted: true });
+    if (p === '/api/user/profile' || p === '/api/profile') return jsonResp(d.userProfile || { scope: 'demo', profile: { fullName: 'Jury-Gast', avatarInitials: 'J', universityId: 'oth-aw', universityName: 'OTH Amberg-Weiden', degreeProgram: 'Wirtschaftspsychologie', currentSemester: '1', onboardingCompleted: true }, cognitiveProfile: { profileName: 'Noch nicht bestimmt', targetRetentionRate: 0.92 }, university: { id: 'oth-aw', shortName: 'OTH Amberg-Weiden' } });
+    if (p === '/api/user/cognitive-profile' || p === '/api/cognitive-profile') return jsonResp(d.userProfile?.cognitiveProfile || { profileName: 'Noch nicht bestimmt', targetRetentionRate: 0.92 });
     if (p === '/api/universities') return jsonResp(d.universities || []);
     if (p === '/api/ai/status') return jsonResp(d.aiStatus || { activeProvider: 'google', googleKeyConfigured: false });
     if (p === '/api/moodle/status') return jsonResp({ connected: false, configured: false });
     if (p === '/api/schedule/calendar') return jsonResp(d.calendar || { events: [] });
-    if (p === '/api/schedule/blocks') return jsonResp(d.blocks || []);
+    if (p === '/api/schedule/blocks') return jsonResp({ events: [] });
     if (p === '/api/knowledge/graph') return jsonResp(d.graph || { nodes: [], edges: [] });
     if (p === '/api/synergy/radar') return jsonResp(d.synergy || { hubs: [] });
     if (p === '/api/vault/notes') return jsonResp(d.vault || { notes: [] });
     if (p === '/api/vault/sync') return jsonResp({ synced: true, noteCount: (d.vault?.notes || []).length });
-    if (p === '/api/cognitive-profile') return jsonResp(d.cognitiveProfile || {});
     if (p === '/api/studies') return jsonResp({ active: 'default', scopes: [] });
 
     if (p === '/api/learning/session') {
