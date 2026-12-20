@@ -77,7 +77,12 @@ const SCIENCE_STATS = [
 
 export const SemestraPreview = () => {
   const [activeId, setActiveId] = useState<string>(SCREENS[0].id);
+  const [activePaper, setActivePaper] = useState<'deep' | 'arch'>('deep');
   const current = SCREENS.find((s) => s.id === activeId) || SCREENS[0];
+  const paperSrc =
+    activePaper === 'deep'
+      ? '/papers/Evidenzbasierte_Lernmethoden_Deep_Research_Report.pdf'
+      : '/papers/University_AI_Research_Paper.pdf';
 
   return (
     <div className="min-h-screen bg-[#07090f] text-white flex flex-col">
@@ -245,30 +250,64 @@ export const SemestraPreview = () => {
               Die Wissenschaft hinter Semestra
             </h2>
             <p className="text-sm sm:text-base text-white/65 mt-2 max-w-3xl leading-relaxed">
+              <strong className="text-white">Die gesamte Lernplattform Semestra basiert direkt auf diesem Research Paper.</strong>{' '}
               Der <strong className="text-white">evidenzbasierte 25-seitige Deep-Research-Report</strong> mit über 70
-              Primärstudien und Meta-Analysen (N &gt; 150.000) wurde direkt genutzt, um Semestra zu konzipieren und zu
-              bauen. Statt fragwürdiger „Lerntypen“ setzt die Plattform konsequent auf belegte Methoden: Active Recall,
-              FSRS Spaced Repetition, Interleaving und das KLI-Framework.
+              Primärstudien und Meta-Analysen (N &gt; 150.000) war die Grundlage für jedes Feature — Active Recall,
+              FSRS Spaced Repetition, Interleaving, Scaffolding und das KLI-Framework statt fragwürdiger „Lerntypen“.
+              Du kannst das vollständige Paper hier direkt durchscrollen.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setActivePaper('deep')}
+                className={`rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold border transition-colors ${
+                  activePaper === 'deep'
+                    ? 'bg-blue-600 text-white border-blue-500'
+                    : 'bg-white/5 text-white/80 border-white/20 hover:bg-white/10'
+                }`}
+              >
+                Deep-Research-Report (25 S.)
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePaper('arch')}
+                className={`rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold border transition-colors ${
+                  activePaper === 'arch'
+                    ? 'bg-blue-600 text-white border-blue-500'
+                    : 'bg-white/5 text-white/80 border-white/20 hover:bg-white/10'
+                }`}
+              >
+                Architektur &amp; System-Paper
+              </button>
               <a
-                href="/papers/Evidenzbasierte_Lernmethoden_Deep_Research_Report.pdf"
+                href={paperSrc}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-2xl sm:rounded-full bg-blue-600 hover:bg-blue-500 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 hover:bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-medium text-white/85 transition-colors"
               >
-                <span>Deep-Research-Report öffnen (PDF)</span>
-                <span className="font-mono text-[11px] opacity-85 whitespace-nowrap">25 S. · 31 Methoden ↗</span>
+                Im neuen Tab / Download ↗
               </a>
-              <a
-                href="/papers/University_AI_Research_Paper.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 hover:bg-white/10 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white transition-colors"
-              >
-                <span>Architektur &amp; System-Paper (PDF)</span>
-                <span className="font-mono text-[11px] opacity-75">↗</span>
-              </a>
+            </div>
+          </div>
+
+          {/* Direct Embedded Scrollable Research Paper Reader */}
+          <div className="rounded-2xl border border-white/15 bg-[#11151f] overflow-hidden shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-white/10 bg-black/50 text-xs font-mono text-white/60">
+              <span>
+                {activePaper === 'deep'
+                  ? 'Evidenzbasierte_Lernmethoden_Deep_Research_Report.pdf · 25 Seiten'
+                  : 'University_AI_Research_Paper.pdf · Architektur & System'}
+              </span>
+              <span className="text-white/40">Direkt hier scrollen ↓</span>
+            </div>
+            <iframe
+              key={paperSrc}
+              src={`${paperSrc}#toolbar=1&navpanes=0&view=FitH`}
+              title="Research Paper PDF Vorschau"
+              className="w-full h-[640px] sm:h-[780px] bg-white block border-0"
+            />
+            <div className="px-4 py-2.5 border-t border-white/10 text-[11px] text-white/50 sm:hidden">
+              Tipp auf dem Smartphone: Nutze oben „Im neuen Tab / Download ↗“ für komfortables Vollbild-Scrollen.
             </div>
           </div>
 
@@ -283,10 +322,11 @@ export const SemestraPreview = () => {
 
           <div className="grid md:grid-cols-3 gap-4">
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
-              <h3 className="font-semibold text-white">Regionaler Fokus Oberpfalz</h3>
+              <h3 className="font-semibold text-white">Start in der Oberpfalz — skalierbar auf alle Unis</h3>
               <p className="text-sm text-white/65 leading-relaxed">
-                Ausgerichtet auf die OTH Amberg-Weiden — mit 21 hinterlegten Bachelor-Studiengängen und echtem
-                Stundenplan-Import (.ics) für Angewandte Wirtschaftspsychologie.
+                Gestartet an der OTH Amberg-Weiden (Standort Weiden) mit 21 hinterlegten Bachelor-Studiengängen —
+                modular aufgebaut, damit Semestra später auf andere Universitäten und Hochschulen im gesamten
+                DACH-Raum erweitert und skaliert werden kann.
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
@@ -331,10 +371,10 @@ export const SemestraPreview = () => {
               <span className="font-mono text-[11px] uppercase tracking-wider text-white/45">
                 Nächster Schritt · Q1 2027
               </span>
-              <h3 className="font-semibold text-white">Weitere Studiengänge &amp; Hochschulen</h3>
+              <h3 className="font-semibold text-white">Skalierung auf weitere Universitäten</h3>
               <p className="text-sm text-white/65 leading-relaxed">
-                Ausbau auf weitere Fakultäten in Amberg und Weiden sowie die Oberpfalz, verbesserter lokaler
-                Ollama-Offline-Modus und stabilere PDF-/BBB-Verarbeitung.
+                Erweiterung auf weitere Fakultäten in Amberg und Weiden sowie Skalierung auf andere Hochschulen
+                und Universitäten — inklusive verbessertem lokalem Ollama-Modus und stabilerer PDF-/BBB-Verarbeitung.
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
