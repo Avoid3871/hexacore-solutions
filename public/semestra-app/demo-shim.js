@@ -29,6 +29,53 @@
     document.body.appendChild(bar);
   });
 
+  const DEMO_ONBOARD_KEY = 'semestra_demo_onboarded_v1';
+  if (new URLSearchParams(window.location.search).get('intro') === '1') {
+    try { localStorage.removeItem(DEMO_ONBOARD_KEY); } catch {}
+  }
+
+  function buildDemoProfile(d, overrides = {}) {
+    const base = d.userProfile || {
+      scope: 'demo',
+      profile: {
+        id: 'demo-user',
+        fullName: 'Jury-Gast',
+        email: '',
+        avatarInitials: 'J',
+        universityId: 'oth-aw',
+        universityName: 'OTH Amberg-Weiden (Ostbayerische Technische Hochschule)',
+        universityCode: 'OTH Amberg-Weiden',
+        degreeProgram: 'Wirtschaftspsychologie',
+        degreeType: 'BACHELOR',
+        currentSemester: '1',
+        gpaTarget: 1.3,
+        onboardingCompleted: false,
+      },
+      cognitiveProfile: { profileName: 'Noch nicht bestimmt', targetRetentionRate: 0.92 },
+      googleConnected: false,
+      notes: [],
+      university: { id: 'oth-aw', shortName: 'OTH Amberg-Weiden' },
+    };
+    let done = false;
+    let savedName = 'Jury-Gast';
+    try {
+      done = localStorage.getItem(DEMO_ONBOARD_KEY) === '1';
+      savedName = localStorage.getItem(DEMO_ONBOARD_KEY + '_name') || savedName;
+    } catch {}
+    const mergedProfile = {
+      ...base.profile,
+      fullName: overrides.fullName || savedName,
+      email: overrides.email || '',
+      avatarInitials: (overrides.fullName || savedName).slice(0, 1).toUpperCase() || 'J',
+      universityName: overrides.universityName || base.profile.universityName,
+      degreeProgram: overrides.degreeProgram || base.profile.degreeProgram,
+      currentSemester: overrides.currentSemester || base.profile.currentSemester || '1',
+      gpaTarget: overrides.gpaTarget || base.profile.gpaTarget || 1.3,
+      onboardingCompleted: overrides.onboardingCompleted !== undefined ? overrides.onboardingCompleted : done,
+    };
+    return { ...base, scope: 'demo', profile: mergedProfile, googleConnected: false, notes: [] };
+  }
+
   window.fetch = async function (input, init) {
     const rawUrl = typeof input === 'string' ? input : input?.url || '';
     let urlObj;
@@ -46,7 +93,22 @@
     const method = (init?.method || (typeof input === 'object' && input?.method) || 'GET').toUpperCase();
 
     if (p === '/api/courses' && method === 'GET') return jsonResp(d.courses || []);
-    if (p === '/api/user/profile' || p === '/api/profile') return jsonResp(d.userProfile || { scope: 'demo', profile: { fullName: 'Jury-Gast', avatarInitials: 'J', universityId: 'oth-aw', universityName: 'OTH Amberg-Weiden', degreeProgram: 'Wirtschaftspsychologie', currentSemester: '1', onboardingCompleted: true }, cognitiveProfile: { profileName: 'Noch nicht bestimmt', targetRetentionRate: 0.92 }, university: { id: 'oth-aw', shortName: 'OTH Amberg-Weiden' } });
+    if (p === '/api/user/profile' || p === '/api/profile') return jsonResp(buildDemoProfile(d));
+    if (p === '/api/user/onboarding' && method === 'POST') {
+      let body = {};
+      try { body = JSON.parse(init?.body || '{}'); } catch {}
+      try {
+        localStorage.setItem(DEMO_ONBOARD_KEY, '1');
+        if (body.fullName) localStorage.setItem(DEMO_ONBOARD_KEY + '_name', body.fullName);
+      } catch {}
+      return jsonResp(buildDemoProfile(d, { ...body, onboardingCompleted: true }));
+    }
+    if (p === '/api/universities/research' && method === 'POST') {
+      return jsonResp({ notes: [], demoMode: true });
+    }
+    if (p === '/api/ai/key' && method === 'POST') {
+      return jsonResp({ ok: true, demoMode: true });
+    }
     if (p === '/api/user/cognitive-profile' || p === '/api/cognitive-profile') return jsonResp(d.userProfile?.cognitiveProfile || { profileName: 'Noch nicht bestimmt', targetRetentionRate: 0.92 });
     if (p === '/api/universities') return jsonResp(d.universities || []);
     if (p === '/api/ai/status') return jsonResp(d.aiStatus || { activeProvider: 'google', googleKeyConfigured: false });
