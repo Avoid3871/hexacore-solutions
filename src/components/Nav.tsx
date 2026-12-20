@@ -34,6 +34,7 @@ export const Nav = () => {
               {l.label}
             </button>
           ))}
+          <a href="/semestra" className="inline-flex min-h-11 items-center text-blue-300 opacity-90 transition-opacity hover:opacity-100">Semestra</a>
           <a href="/showcase" className="inline-flex min-h-11 items-center opacity-70 transition-opacity hover:opacity-100">Showcase</a>
           <SoundToggle />
         </nav>
@@ -67,6 +68,9 @@ export const Nav = () => {
             {l.label}<span className="font-mono text-white/35">↘</span>
           </button>
         ))}
+        <a href="/semestra" className="flex min-h-12 items-center justify-between border-b border-white/10 text-sm text-blue-300">
+          Semestra (opf.rocks)<span className="font-mono text-white/35">↗</span>
+        </a>
         <a href="/showcase" className="flex min-h-12 items-center justify-between text-sm">
           Showcase<span className="font-mono text-white/35">↗</span>
         </a>

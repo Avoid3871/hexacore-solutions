@@ -10,6 +10,7 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { NotFound } from './components/NotFound';
 import { Showcase } from './components/Showcase';
+import { SemestraPreview } from './components/SemestraPreview';
 import { useGlobalSoundEffects } from './components/SoundController';
 
 export const App = () => {
@@ -17,7 +18,8 @@ export const App = () => {
 
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
   const isShowcase = pathname === '/showcase';
-  const isNotFound = pathname !== '/' && !isShowcase;
+  const isSemestra = pathname === '/semestra';
+  const isNotFound = pathname !== '/' && !isShowcase && !isSemestra;
 
   useEffect(() => {
     if (isNotFound) return;
@@ -26,6 +28,7 @@ export const App = () => {
     return () => clearTimeout(t);
   }, [isNotFound]);
 
+  if (isSemestra) return <SemestraPreview />;
   if (isShowcase) return <Showcase />;
   if (isNotFound) return <NotFound />;
 

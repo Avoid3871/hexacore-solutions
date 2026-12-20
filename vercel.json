@@ -39,6 +39,14 @@
     {
       "source": "/showcase/:path*",
       "destination": "/index.html"
+    },
+    {
+      "source": "/semestra",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/semestra/:path*",
+      "destination": "/index.html"
     }
   ]
 }

@@ -98,12 +98,22 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Impressum</h2>
               </div>
 
+              <div className="rounded-lg border border-amber-400/30 bg-amber-500/10 p-4 text-xs leading-relaxed text-amber-100">
+                <strong className="block uppercase tracking-wider mb-1 text-amber-300">
+                  Hinweis zu Marke, Rechtsform &amp; Projektstatus
+                </strong>
+                Die Bezeichnungen <strong>Hexacore Solutions</strong> und <strong>Semestra</strong> sind derzeit noch
+                <strong> nicht markenrechtlich angemeldet</strong>. Es besteht aktuell <strong>noch keine eingetragene Gesellschaft (keine GbR, UG oder GmbH)</strong>.
+                Diese Website präsentiert u. a. den Prototypen- und Wettbewerbsbeitrag <strong>Semestra</strong> für
+                <em> opf.rocks 2026</em> (Fokus: OTH Amberg-Weiden). Vor einer kommerziellen oder öffentlichen Nutzung
+                sind die Platzhalter-Adressdaten unten durch die vollständigen eigenen Angaben nach § 5 DDG zu ersetzen.
+              </div>
+
               <div className="space-y-3 border-l-2 border-white/20 pl-4">
-                <p className="font-semibold text-white">Hexacore Solutions</p>
+                <p className="font-semibold text-white">Bruno Fischer — Projekt Hexacore Solutions / Semestra (in Vorbereitung, keine Gesellschaft)</p>
                 <p className="text-white/70">
-                  Medienagentur für Webentwicklung &amp; digitale Individuallösungen<br />
-                  Musterstraße 42<br />
-                  10115 Berlin, Deutschland
+                  <em>[Straße &amp; Hausnummer vor Veröffentlichung eintragen]</em><br />
+                  <em>[PLZ Ort, Deutschland]</em>
                 </p>
               </div>
 
@@ -118,25 +128,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                     contact@hexacore-solutions.de
                   </a>
                   <br />
-                  Telefon: +49 (0) 30 8920 4400<br />
-                  Internet: www.hexacore-solutions.de
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="font-mono text-xs uppercase tracking-wider text-white/50">
-                  Vertretungsberechtigte Personen
-                </h3>
-                <p>Geschäftsführung: Bruno Fischer (Inhaber / Lead Developer)</p>
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="font-mono text-xs uppercase tracking-wider text-white/50">
-                  Umsatzsteuer-Identifikationsnummer
-                </h3>
-                <p>
-                  Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
-                  <span className="font-mono text-white">DE 394 882 104</span>
+                  <em>[Optional: Telefonnummer vor Veröffentlichung ergänzen]</em>
                 </p>
               </div>
 
@@ -146,8 +138,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 </h3>
                 <p>
                   Bruno Fischer<br />
-                  Musterstraße 42<br />
-                  10115 Berlin
+                  <em>[Ladungsfähige Anschrift vor Veröffentlichung eintragen]</em>
                 </p>
               </div>
 
@@ -198,10 +189,20 @@ export const LegalModal: React.FC<LegalModalProps> = ({
               <div className="space-y-3">
                 <h3 className="text-base font-semibold text-white">2. Verantwortliche Stelle</h3>
                 <div className="border-l-2 border-white/20 pl-4 text-white/70">
-                  Hexacore Solutions<br />
-                  Musterstraße 42, 10115 Berlin<br />
+                  Bruno Fischer (Projekt Hexacore Solutions / Semestra — derzeit keine Gesellschaft / GbR)<br />
+                  <em>[Ladungsfähige Anschrift vor Veröffentlichung eintragen]</em><br />
                   E-Mail: contact@hexacore-solutions.de
                 </div>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-base font-semibold text-white">2a. Hosting (Vercel) &amp; Semestra Local-First</h3>
+                <p className="text-white/70">
+                  Diese Vorschau-Website wird über <strong>Vercel Inc.</strong> gehostet. Es werden keine Werbe-Cookies
+                  oder externen Analytics-Tracker eingesetzt. Die auf <code>/semestra</code> vorgestellte Lernplattform
+                  <strong> Semestra</strong> arbeitet nach dem Local-First-Prinzip: Kursdokumente, Aufnahmen und Lernstände
+                  verbleiben lokal auf dem Gerät der Nutzenden (optional lokale KI via Ollama).
+                </p>
               </div>
 
               <div className="space-y-3">

@@ -1,0 +1,252 @@
+import { useState } from 'react';
+import { Footer } from './Footer';
+
+interface PreviewScreen {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  image: string;
+}
+
+const SCREENS: PreviewScreen[] = [
+  {
+    id: 'learning',
+    label: 'Lernen',
+    title: 'Adaptive Lern-Sessions mit Live-Countdown',
+    description:
+      'Active Recall, Multiple Choice und Transferfragen direkt aus den eigenen Kursunterlagen — gesteuert über FSRS Spaced Repetition statt blindem Folienlesen.',
+    image: '/semestra/01_learning_practice.png',
+  },
+  {
+    id: 'courses',
+    label: 'Meine Fächer',
+    title: 'Klare Modul-Übersicht für die OTH Amberg-Weiden',
+    description:
+      'Farblich getrennte Fächer mit Readiness, Stoffabdeckung und Klausurterminen — optimiert für Wirtschaftspsychologie (AWP-1wv) und erweiterbar auf alle Studiengänge.',
+    image: '/semestra/04_my_courses.png',
+  },
+  {
+    id: 'exam',
+    label: 'Probeklausur',
+    title: 'Geführte 3-Schritt-Klausursimulation',
+    description:
+      'Fach wählen, Vorlesungsbereich festlegen, optional Beispielklausur hochladen und Frage 1 bis 12 ruhig durchgehen — inklusive Auswertung und Lernlücken-Liste.',
+    image: '/semestra/08_exam_simulation.png',
+  },
+  {
+    id: 'schedule',
+    label: 'Stundenplan',
+    title: 'Echter .ics-Stundenplan integriert',
+    description:
+      'Alle Vorlesungen des Semesters in einer übersichtlichen Wochenansicht mit „Als Nächstes“-Karte und direkter Zuordnung zu den Kursen.',
+    image: '/semestra/06_schedule.png',
+  },
+  {
+    id: 'graph',
+    label: 'Wissensgraph',
+    title: 'Interaktive Vernetzung über Fächergrenzen',
+    description:
+      'Zeigt visuell, welche Begriffe aus Statistik, Psychologie, Wirtschaftsmathematik und Informationsmanagement direkt ineinandergreifen.',
+    image: '/semestra/10_knowledge_graph.png',
+  },
+  {
+    id: 'focus',
+    label: 'Fokus-Timer',
+    title: 'Ruhiger, animierter Konzentrations-Timer',
+    description:
+      'Integrierte Pomodoro- und Deep-Work-Sessions (25 / 50 / 5 / 15 Min) mit Tagesstatistik — direkt mit dem aktuellen Fach verknüpft.',
+    image: '/semestra/11_focus_timer_tab.png',
+  },
+  {
+    id: 'science',
+    label: 'Wissenschaft',
+    title: 'Aufgebrochenes Research Paper & 25-S.-Report',
+    description:
+      'Synthese aus über 70 Primärstudien (N > 150.000): 31 geprüfte Lernmethoden, Dunlosky (2013), FSRS, Widerlegung des VARK-Mythos (d = 0,00) und KLI-Framework.',
+    image: '/semestra/16_science_tab.png',
+  },
+];
+
+const SCIENCE_STATS = [
+  { value: '31', label: 'Lernmethoden im Deep-Research-Report geprüft' },
+  { value: '83,6 %', label: 'lernen laut Studien mit suboptimalen Strategien' },
+  { value: 'd = 0,00', label: 'nachgewiesener Effekt von VARK-„Lerntypen“' },
+  { value: '100 %', label: 'Local-First: Daten bleiben auf dem eigenen Gerät' },
+];
+
+export const SemestraPreview = () => {
+  const [activeId, setActiveId] = useState<string>(SCREENS[0].id);
+  const current = SCREENS.find((s) => s.id === activeId) || SCREENS[0];
+
+  return (
+    <div className="min-h-screen bg-[#07090f] text-white flex flex-col">
+      {/* Minimal Header */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#07090f]/85 backdrop-blur-xl px-5 py-4 sm:px-8 md:px-12 flex items-center justify-between gap-4">
+        <a href="/" className="font-bold tracking-tight text-white hover:opacity-80 transition-opacity">
+          HEXACORE <span className="font-mono text-xs text-white/45 font-normal ml-2">/ SEMESTRA</span>
+        </a>
+        <div className="flex items-center gap-3 text-xs font-mono">
+          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-blue-300">
+            opf.rocks 2026 · Bildung &amp; Nachwuchs
+          </span>
+          <a
+            href="/"
+            className="rounded-full border border-white/20 px-3.5 py-1.5 hover:bg-white hover:text-black transition-colors"
+          >
+            ← Zurück
+          </a>
+        </div>
+      </header>
+
+      <main className="flex-1 mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16 space-y-16">
+        {/* Hero */}
+        <section className="space-y-6">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono">
+            <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-emerald-300">
+              Prototyp · OTH Amberg-Weiden
+            </span>
+            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-white/70">
+              Wettbewerbsbeitrag opf.rocks 2026
+            </span>
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.06] max-w-4xl">
+            Semestra — <span className="text-blue-400">weniger Bulimielernen</span>, mehr echtes Verständnis.
+          </h1>
+
+          <p className="text-base sm:text-lg text-white/70 max-w-2xl leading-relaxed">
+            Eine datenschutzfreundliche Local-First-Lernplattform für Studierende: Sie verbindet Vorlesungsfolien,
+            optionale Aufnahmen (nur mit Einwilligung) und Übungsblätter zu kurzen, wissenschaftlich fundierten
+            Active-Recall-Einheiten — entwickelt mit Fokus auf die OTH Amberg-Weiden.
+          </p>
+
+          <div className="flex flex-wrap gap-3 pt-1">
+            <a
+              href="#vorschau"
+              className="rounded-full bg-blue-600 hover:bg-blue-500 px-6 py-3 text-sm font-semibold text-white transition-colors"
+            >
+              App-Vorschau ansehen ↓
+            </a>
+            <a
+              href="#wissenschaft"
+              className="rounded-full border border-white/20 hover:bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors"
+            >
+              Wissenschaft &amp; Architektur
+            </a>
+          </div>
+        </section>
+
+        {/* Interactive Screenshot Preview */}
+        <section id="vorschau" className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-blue-400">Interaktive Preview</p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Einblick in den Prototyp</h2>
+            </div>
+            <p className="text-xs text-white/50 max-w-xs">
+              Semestra läuft lokal auf dem Endgerät (Node.js + SQLite + optional Ollama/Gemini). Dies ist die Web-Vorschau.
+            </p>
+          </div>
+
+          {/* Screen Tabs */}
+          <div className="flex flex-wrap gap-2">
+            {SCREENS.map((screen) => (
+              <button
+                key={screen.id}
+                type="button"
+                onClick={() => setActiveId(screen.id)}
+                className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium border transition-colors ${
+                  activeId === screen.id
+                    ? 'bg-white text-black border-white'
+                    : 'bg-white/5 text-white/75 border-white/15 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                {screen.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Frame */}
+          <div className="rounded-2xl border border-white/15 bg-white/[0.03] overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-black/40 text-xs font-mono text-white/50">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+              </div>
+              <span>Semestra Desktop Preview · {current.label}</span>
+              <span />
+            </div>
+            <div className="bg-[#f5f5f7]">
+              <img
+                src={current.image}
+                alt={`Semestra Vorschau: ${current.title}`}
+                className="w-full h-auto block"
+              />
+            </div>
+            <div className="p-5 sm:p-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-semibold text-white">{current.title}</h3>
+                <p className="text-sm text-white/65 mt-1 max-w-2xl leading-relaxed">{current.description}</p>
+              </div>
+              <span className="font-mono text-xs text-white/40 shrink-0">
+                {SCREENS.findIndex((s) => s.id === activeId) + 1} / {SCREENS.length}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* Science & Competition Impact */}
+        <section id="wissenschaft" className="space-y-6">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-blue-400">Evidenzbasiertes Fundament</p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">
+              Die Wissenschaft hinter Semestra
+            </h2>
+            <p className="text-sm sm:text-base text-white/65 mt-2 max-w-3xl leading-relaxed">
+              Grundlage ist ein 25-seitiger Deep-Research-Report mit über 70 Primärstudien und Meta-Analysen
+              (N &gt; 150.000). Statt fragwürdiger „Lerntypen“ setzt Semestra konsequent auf belegte Methoden:
+              Active Recall, FSRS Spaced Repetition, Interleaving und das KLI-Framework.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+            {SCIENCE_STATS.map((item) => (
+              <div key={item.value} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <div className="text-2xl sm:text-3xl font-bold text-blue-400 tracking-tight">{item.value}</div>
+                <div className="text-xs sm:text-sm text-white/65 mt-1.5 leading-snug">{item.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
+              <h3 className="font-semibold text-white">Regionaler Fokus Oberpfalz</h3>
+              <p className="text-sm text-white/65 leading-relaxed">
+                Ausgerichtet auf die OTH Amberg-Weiden — mit 21 hinterlegten Bachelor-Studiengängen und echtem
+                Stundenplan-Import (.ics) für Angewandte Wirtschaftspsychologie.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
+              <h3 className="font-semibold text-white">Datenschutz &amp; Einwilligung</h3>
+              <p className="text-sm text-white/65 leading-relaxed">
+                Alle Dokumente, Notizen und Lernstände bleiben lokal auf dem Gerät. Aufnahmen starten erst nach
+                expliziter Einwilligung (§ 201 StGB); optional läuft die KI komplett offline via Ollama.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
+              <h3 className="font-semibold text-white">Offen &amp; ehrlich deklariert</h3>
+              <p className="text-sm text-white/65 leading-relaxed">
+                Semestra ist aktuell ein Prototyp / Wettbewerbsbeitrag. Die Marken „Semestra“ und „Hexacore Solutions“
+                sind noch nicht markenrechtlich angemeldet; eine Gesellschaft (z. B. GbR) besteht noch nicht.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
